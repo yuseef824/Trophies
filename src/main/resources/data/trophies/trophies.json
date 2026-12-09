@@ -1,0 +1,9 @@
+[
+  {"id":"first_steps","title":"First Steps","description":"Join a world for the first time.","rarity":"BRONZE","reward":5,"event":"world_join","target":"any","goal":1},
+  {"id":"getting_wood","title":"Getting Wood","description":"Break your first log or stem.","rarity":"BRONZE","reward":10,"event":"block_break","target":"any_log","goal":1},
+  {"id":"stone_age","title":"Stone Age","description":"Mine stone.","rarity":"BRONZE","reward":15,"event":"block_break","target":"minecraft:stone","goal":1},
+  {"id":"iron_miner","title":"Into the Iron Age","description":"Mine an iron ore block.","rarity":"SILVER","reward":25,"event":"block_break","target":"any_ore","goal":1},
+  {"id":"diamond_miner","title":"Shiny!","description":"Mine a diamond ore block.","rarity":"GOLD","reward":50,"event":"block_break","target":"minecraft:diamond_ore","goal":1},
+  {"id":"zombie_hunter","title":"Zombie Hunter","description":"Defeat 10 zombies.","rarity":"SILVER","reward":35,"event":"entity_kill","target":"minecraft:zombie","goal":10},
+  {"id":"skeleton_hunter","title":"Bone Collector","description":"Defeat 10 skeletons.","rarity":"SILVER","reward":35,"event":"entity_kill","target":"minecraft:skeleton","goal":10}
+]
