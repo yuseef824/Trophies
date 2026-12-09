@@ -5,5 +5,7 @@
   {"id":"iron_miner","title":"Into the Iron Age","description":"Mine an iron ore block.","rarity":"SILVER","reward":25,"event":"block_break","target":"any_ore","goal":1},
   {"id":"diamond_miner","title":"Shiny!","description":"Mine a diamond ore block.","rarity":"GOLD","reward":50,"event":"block_break","target":"minecraft:diamond_ore","goal":1},
   {"id":"zombie_hunter","title":"Zombie Hunter","description":"Defeat 10 zombies.","rarity":"SILVER","reward":35,"event":"entity_kill","target":"minecraft:zombie","goal":10},
-  {"id":"skeleton_hunter","title":"Bone Collector","description":"Defeat 10 skeletons.","rarity":"SILVER","reward":35,"event":"entity_kill","target":"minecraft:skeleton","goal":10}
+  {"id":"skeleton_hunter","title":"Bone Collector","description":"Defeat 10 skeletons.","rarity":"SILVER","reward":35,"event":"entity_kill","target":"minecraft:skeleton","goal":10},
+  {"id":"early_adventurer","title":"Early Adventurer","description":"Mine 5 iron ore blocks OR defeat 5 zombies.","rarity":"GOLD","reward":60,"conditionMode":"OR","conditions":[{"event":"block_break","target":"minecraft:iron_ore","goal":5},{"event":"entity_kill","target":"minecraft:zombie","goal":5}]},
+  {"id":"survivor","title":"Ready for Anything","description":"Mine 3 diamond ore blocks AND defeat 3 skeletons.","rarity":"PLATINUM","reward":120,"conditionMode":"AND","conditions":[{"event":"block_break","target":"minecraft:diamond_ore","goal":3},{"event":"entity_kill","target":"minecraft:skeleton","goal":3}]}
 ]

@@ -80,22 +80,57 @@ public final class TrophyProgressManager {
     public void recordEvent(ServerPlayerEntity player, String event, String target) {
         PlayerTrophyProgress data = players.computeIfAbsent(player.getUuidAsString(), ignored -> new PlayerTrophyProgress());
         boolean changed = false;
+
         for (TrophyDefinition trophy : definitions) {
-            if (trophy.id == null || trophy.event == null || trophy.target == null) continue;
-            if (!TrophySettings.isEnabled(trophy.id)) continue;
-            if (!trophy.event.equals(event) || !targetMatches(trophy.target, target)) continue;
-            if (data.unlocked.contains(trophy.id)) continue;
-            int count = data.counters.getOrDefault(trophy.id, 0) + 1;
-            data.counters.put(trophy.id, count);
-            changed = true;
-            if (count >= Math.max(1, trophy.goal)) {
-                data.unlocked.add(trophy.id);
-                player.sendMessage(Text.literal("§6🏆 Trophy unlocked: §f" + trophy.title), false);
-                player.sendMessage(Text.literal("§7" + trophy.description), false);
-                TrophiesMod.LOGGER.info("Player {} unlocked trophy {}.", player.getName().getString(), trophy.id);
+            if (trophy.id == null || !TrophySettings.isEnabled(trophy.id) || data.unlocked.contains(trophy.id)) continue;
+
+            if (trophy.conditions != null && !trophy.conditions.isEmpty()) {
+                for (int i = 0; i < trophy.conditions.size(); i++) {
+                    TrophyCondition condition = trophy.conditions.get(i);
+                    if (condition != null && condition.event != null && condition.target != null
+                            && condition.event.equals(event) && targetMatches(condition.target, target)) {
+                        String key = trophy.id + ":" + i;
+                        data.counters.put(key, data.counters.getOrDefault(key, 0) + 1);
+                        changed = true;
+                    }
+                }
+                boolean unlocked = "OR".equalsIgnoreCase(trophy.conditionMode)
+                        ? anyConditionComplete(trophy, data)
+                        : allConditionsComplete(trophy, data);
+                if (unlocked) unlock(player, trophy, data);
+            } else if (trophy.event != null && trophy.target != null
+                    && trophy.event.equals(event) && targetMatches(trophy.target, target)) {
+                int count = data.counters.getOrDefault(trophy.id, 0) + 1;
+                data.counters.put(trophy.id, count);
+                changed = true;
+                if (count >= Math.max(1, trophy.goal)) unlock(player, trophy, data);
             }
         }
+
         if (changed && player.getServer() != null) save(player.getServer());
+    }
+
+    private boolean allConditionsComplete(TrophyDefinition trophy, PlayerTrophyProgress data) {
+        for (int i = 0; i < trophy.conditions.size(); i++) {
+            TrophyCondition condition = trophy.conditions.get(i);
+            if (condition == null || data.counters.getOrDefault(trophy.id + ":" + i, 0) < Math.max(1, condition.goal)) return false;
+        }
+        return true;
+    }
+
+    private boolean anyConditionComplete(TrophyDefinition trophy, PlayerTrophyProgress data) {
+        for (int i = 0; i < trophy.conditions.size(); i++) {
+            TrophyCondition condition = trophy.conditions.get(i);
+            if (condition != null && data.counters.getOrDefault(trophy.id + ":" + i, 0) >= Math.max(1, condition.goal)) return true;
+        }
+        return false;
+    }
+
+    private void unlock(ServerPlayerEntity player, TrophyDefinition trophy, PlayerTrophyProgress data) {
+        if (!data.unlocked.add(trophy.id)) return;
+        player.sendMessage(Text.literal("§6🏆 Trophy unlocked: §f" + trophy.title), false);
+        player.sendMessage(Text.literal("§7" + trophy.description), false);
+        TrophiesMod.LOGGER.info("Player {} unlocked trophy {}.", player.getName().getString(), trophy.id);
     }
 
     private boolean targetMatches(String required, String actual) {
