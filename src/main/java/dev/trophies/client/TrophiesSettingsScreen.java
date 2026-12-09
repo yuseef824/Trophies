@@ -1,96 +1,28 @@
 package dev.trophies.client;
-
+import dev.trophies.progress.TrophyDefinition;
 import dev.trophies.progress.TrophySettings;
+import dev.trophies.progress.TrophySnapshot;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.text.Text;
-
+import java.util.ArrayList;
+import java.util.List;
 public final class TrophiesSettingsScreen extends Screen {
-    private final Screen parent;
-    private static final String[][] TOGGLES = {
-            {"getting_wood", "screen.trophies.setting.getting_wood"},
-            {"stone_age", "screen.trophies.setting.stone_age"},
-            {"iron_miner", "screen.trophies.setting.iron_miner"},
-            {"diamond_miner", "screen.trophies.setting.diamond_miner"},
-            {"zombie_hunter", "screen.trophies.setting.zombie_hunter"},
-            {"skeleton_hunter", "screen.trophies.setting.skeleton_hunter"}
-    };
-
-    public TrophiesSettingsScreen(Screen parent) {
-        super(Text.translatable("screen.trophies.settings"));
-        this.parent = parent;
-    }
-
-    private int panelWidth() {
-        return Math.max(320, Math.min(1260, width - 48));
-    }
-
-    @Override
-    protected void init() {
-        int panel = panelWidth();
-        int left = (width - panel) / 2;
-        int gap = 18;
-        int colWidth = (panel - gap) / 2;
-        int buttonHeight = Math.max(38, Math.min(58, (height - 360) / 4));
-        int top = 112;
-
-        addDrawableChild(TrophyButtonWidget.builder(allLabel(), button -> {
-            TrophySettings.toggleAll();
-            button.setMessage(allLabel());
-        }).dimensions(left, top, panel, buttonHeight).build());
-
-        int gridTop = top + buttonHeight + 22;
-        for (int i = 0; i < TOGGLES.length; i++) {
-            int col = i % 2;
-            int row = i / 2;
-            int x = left + col * (colWidth + gap);
-            int y = gridTop + row * (buttonHeight + 16);
-            String id = TOGGLES[i][0];
-            String titleKey = TOGGLES[i][1];
-            addDrawableChild(TrophyButtonWidget.builder(toggleLabel(id, titleKey), button -> {
-                TrophySettings.toggle(id);
-                button.setMessage(toggleLabel(id, titleKey));
-            }).dimensions(x, y, colWidth, buttonHeight).build());
-        }
-
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("gui.done"), button -> close())
-                .dimensions(width / 2 - 110, height - 62, 220, 38).build());
-    }
-
-    private Text stateLabel(String id) {
-        return Text.translatable(TrophySettings.isDisabled(id)
-                ? "screen.trophies.state.off" : "screen.trophies.state.on");
-    }
-
-    private Text allLabel() {
-        return Text.translatable("screen.trophies.disable_all", stateLabel("all"));
-    }
-
-    private Text toggleLabel(String id, String titleKey) {
-        return Text.translatable("screen.trophies.toggle_label",
-                Text.translatable(titleKey), stateLabel(id));
-    }
-
-    @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
-        int panel = panelWidth();
-        int left = (width - panel) / 2;
-        context.fill(left - 8, 18, left + panel + 8, height - 18, 0xE8121824);
-        context.fill(left - 8, 18, left + panel + 8, 22, 0xFFFFD76A);
-        context.drawCenteredTextWithShadow(textRenderer,
-                Text.translatable("screen.trophies.settings_heading"), width / 2, 42, 0xFFFFD76A);
-        super.render(context, mouseX, mouseY, delta);
-    }
-
-    @Override
-    public void close() {
-        if (client != null) client.setScreen(parent);
-    }
-
-    @Override
-    public boolean shouldPause() {
-        return false;
-    }
+ private final Screen parent; private final List<ClickableWidget> entries=new ArrayList<>(); private final List<Integer> baseY=new ArrayList<>(); private int scroll,contentHeight;
+ public TrophiesSettingsScreen(Screen parent){super(Text.translatable("screen.trophies.settings"));this.parent=parent;}
+ private Text state(String id){boolean disabled="all".equals(id)?TrophySettings.isDisabledAll():TrophySettings.isDisabled(id);return Text.translatable(disabled?"screen.trophies.state.off":"screen.trophies.state.on");}
+ private Text globalLabel(){return Text.translatable("screen.trophies.disable_all",state("all"));}
+ private Text label(TrophyDefinition t){return Text.translatable("screen.trophies.toggle_label",Text.literal(t.title==null?t.id:t.title),state(t.id));}
+ @Override protected void init(){entries.clear();baseY.clear();int panel=Math.min(1480,width-40),left=(width-panel)/2,gap=18,colW=(panel-48-gap)/2;
+ addDrawableChild(TrophyButtonWidget.builder(globalLabel(),b->{TrophySettings.toggleAll();b.setMessage(globalLabel());refreshEntryLabels();}).dimensions(left+24,92,panel-48,36).build());
+ TrophySnapshot data=TrophyClientData.get();if(data!=null&&data.trophies!=null){for(int i=0;i<data.trophies.size();i++){TrophyDefinition t=data.trophies.get(i);int col=i%2,row=i/2,x=left+24+col*(colW+gap),y=148+row*43;
+ ButtonWidget b=addDrawableChild(TrophyButtonWidget.builder(label(t),btn->{TrophySettings.toggle(t.id);btn.setMessage(label(t));}).dimensions(x,y,colW,34).build());entries.add(b);baseY.add(y);}contentHeight=((data.trophies.size()+1)/2)*43+8;}
+ addDrawableChild(TrophyButtonWidget.builder(Text.translatable("gui.done"),b->close()).dimensions(width/2-100,height-42,200,28).build());}
+ private void refreshEntryLabels(){TrophySnapshot d=TrophyClientData.get();if(d==null||d.trophies==null)return;for(int i=0;i<Math.min(entries.size(),d.trophies.size());i++)((ButtonWidget)entries.get(i)).setMessage(label(d.trophies.get(i)));}
+ @Override public void render(DrawContext c,int mx,int my,float delta){renderBackground(c,mx,my,delta);int panel=Math.min(1480,width-40),left=(width-panel)/2;c.fill(left,14,left+panel,height-12,0xF0101723);c.fill(left,14,left+panel,18,0xFFFFC857);c.drawCenteredTextWithShadow(textRenderer,Text.literal("TrophySettings"),width/2,34,0xFFFFD36B);c.drawCenteredTextWithShadow(textRenderer,Text.literal("Fine-tune your trophy experience"),width/2,52,0xFF9EADBE);
+ int top=140,bottom=height-54,max=Math.max(0,contentHeight-(bottom-top));scroll=Math.max(0,Math.min(scroll,max));for(int i=0;i<entries.size();i++){ClickableWidget w=entries.get(i);int y=baseY.get(i)-scroll;w.setY(y);w.visible=y>=top&&y+w.getHeight()<=bottom;}super.render(c,mx,my,delta);}
+ @Override public boolean mouseScrolled(double x,double y,double h,double amount){int max=Math.max(0,contentHeight-(height-194));scroll=Math.max(0,Math.min(max,scroll+(amount<0?42:-42)));return true;}
+ @Override public void close(){if(client!=null)client.setScreen(parent);}@Override public boolean shouldPause(){return false;}
 }
