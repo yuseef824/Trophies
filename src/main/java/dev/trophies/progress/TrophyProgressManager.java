@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import dev.trophies.TrophiesMod;
 import dev.trophies.network.TrophySyncPayload;
+import dev.trophies.network.TrophyUnlockPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -157,6 +158,11 @@ public final class TrophyProgressManager {
         if (!data.unlocked.add(trophy.id)) return;
         player.sendMessage(Text.literal("§6🏆 Trophy unlocked: §f" + trophy.title), false);
         player.sendMessage(Text.literal("§7" + trophy.description), false);
+        ServerPlayNetworking.send(player, new TrophyUnlockPayload(
+                trophy.title == null ? trophy.id : trophy.title,
+                trophy.description == null ? "" : trophy.description,
+                trophy.rarity == null ? "BRONZE" : trophy.rarity
+        ));
         TrophiesMod.LOGGER.info("Player {} unlocked trophy {}.", player.getName().getString(), trophy.id);
     }
 
