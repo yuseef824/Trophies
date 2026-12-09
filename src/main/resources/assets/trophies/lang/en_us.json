@@ -25,5 +25,10 @@
   "screen.trophies.setting.iron_miner": "Into the Iron Age",
   "screen.trophies.setting.diamond_miner": "Shiny!",
   "screen.trophies.setting.zombie_hunter": "Zombie Hunter",
-  "screen.trophies.setting.skeleton_hunter": "Bone Collector"
+  "screen.trophies.setting.skeleton_hunter": "Bone Collector",
+  "screen.trophies.editor": "Custom Trophy Creator",
+  "screen.trophies.editor.heading": "CREATE A CUSTOM TROPHY",
+  "screen.trophies.editor.add": "Create",
+  "screen.trophies.editor.create": "Create Trophy",
+  "screen.trophies.editor.invalid_numbers": "Reward and goal must be valid numbers."
 }

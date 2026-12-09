@@ -25,5 +25,10 @@
   "screen.trophies.setting.iron_miner": "عصر الحديد",
   "screen.trophies.setting.diamond_miner": "ألماس!",
   "screen.trophies.setting.zombie_hunter": "صائد الزومبي",
-  "screen.trophies.setting.skeleton_hunter": "جامع العظام"
+  "screen.trophies.setting.skeleton_hunter": "جامع العظام",
+  "screen.trophies.editor": "إنشاء تورفي مخصص",
+  "screen.trophies.editor.heading": "إنشاء تورفي جديد",
+  "screen.trophies.editor.add": "＋",
+  "screen.trophies.editor.create": "إنشاء التورفي",
+  "screen.trophies.editor.invalid_numbers": "تأكد من إدخال أرقام صحيحة للمكافأة والعدد."
 }

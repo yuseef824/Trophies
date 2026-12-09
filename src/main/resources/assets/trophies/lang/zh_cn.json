@@ -25,5 +25,10 @@
   "screen.trophies.setting.iron_miner": "进入铁器时代",
   "screen.trophies.setting.diamond_miner": "闪亮！",
   "screen.trophies.setting.zombie_hunter": "僵尸猎人",
-  "screen.trophies.setting.skeleton_hunter": "骨头收藏家"
+  "screen.trophies.setting.skeleton_hunter": "骨头收藏家",
+  "screen.trophies.editor": "自定义奖杯创建器",
+  "screen.trophies.editor.heading": "创建自定义奖杯",
+  "screen.trophies.editor.add": "创建",
+  "screen.trophies.editor.create": "创建奖杯",
+  "screen.trophies.editor.invalid_numbers": "请输入有效的奖励和目标数字。"
 }
