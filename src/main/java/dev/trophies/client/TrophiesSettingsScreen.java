@@ -27,7 +27,6 @@ public final class TrophiesSettingsScreen extends Screen {
         boolean disabled = "all".equals(id) ? TrophySettings.isDisabledAll() : TrophySettings.isDisabled(id);
         return Text.translatable(disabled ? "screen.trophies.state.off" : "screen.trophies.state.on");
     }
-
     private Text globalLabel() { return Text.translatable("screen.trophies.disable_all", state("all")); }
     private Text label(TrophyDefinition t) {
         return Text.translatable("screen.trophies.toggle_label", Text.literal(t.title == null ? t.id : t.title), state(t.id));
@@ -59,9 +58,8 @@ public final class TrophiesSettingsScreen extends Screen {
                 baseY.add(y);
             }
             contentBottom = 174 + ((data.trophies.size() + 1) / 2) * 48;
-        } else {
-            contentBottom = 174;
-        }
+        } else contentBottom = 174;
+
         addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("gui.done"), b -> close())
                 .dimensions(width / 2 - 100, height - 46, 200, 34).build());
     }
@@ -93,9 +91,7 @@ public final class TrophiesSettingsScreen extends Screen {
             w.setY(y);
             w.visible = y >= top && y + w.getHeight() <= bottom;
         }
-        c.enableScissor(left + 18, top, left + panel - 18, bottom);
         super.render(c, mouseX, mouseY, delta);
-        c.disableScissor();
         c.drawTextWithShadow(textRenderer, Text.literal("INDIVIDUAL TROPHIES"), left + 28, 164, 0xFFFFD36B);
     }
 
