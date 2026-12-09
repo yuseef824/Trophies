@@ -68,30 +68,33 @@ public final class TrophiesScreen extends Screen {
     }
 
     @Override protected void init() {
-        int panelWidth = Math.min(1040, this.width - 40);
+        int panelWidth = Math.min(1440, this.width - 48);
         int left = (this.width - panelWidth) / 2;
-        search = new TextFieldWidget(textRenderer, left + 24, 66, panelWidth - 48, 24, Text.translatable("screen.trophies.search"));
+        search = new TextFieldWidget(textRenderer, left + 32, 70, panelWidth - 64, 28, Text.translatable("screen.trophies.search"));
         search.setPlaceholder(Text.translatable("screen.trophies.search_hint"));
         addDrawableChild(search);
+        int buttonGap = 10;
+        int buttonY = 112;
+        int buttonWidth = (panelWidth - 64 - buttonGap * 4) / 5;
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.all"), b -> { unlockedOnly = false; scroll = 0; })
-                .dimensions(left + 24, 98, 100, 24).build());
+                .dimensions(left + 32, buttonY, buttonWidth, 30).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.unlocked"), b -> { unlockedOnly = true; scroll = 0; })
-                .dimensions(left + 130, 98, 120, 24).build());
+                .dimensions(left + 32 + (buttonWidth + buttonGap), buttonY, buttonWidth, 30).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.settings"),
                 b -> { if (client != null) client.setScreen(new TrophiesSettingsScreen(this)); })
-                .dimensions(left + 254, 98, 110, 24).build());
+                .dimensions(left + 32 + 2 * (buttonWidth + buttonGap), buttonY, buttonWidth, 30).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.claim"), b -> claimAvailableRewards())
-                .dimensions(left + 368, 98, 110, 24).build());
+                .dimensions(left + 32 + 3 * (buttonWidth + buttonGap), buttonY, buttonWidth, 30).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.editor.add"),
                 b -> { if (client != null) client.setScreen(new TrophyEditorScreen(this)); })
-                .dimensions(left + 482, 98, 90, 24).build());
-        addDrawableChild(ButtonWidget.builder(Text.translatable("gui.close"), b -> close())
-                .dimensions(left + panelWidth - 112, this.height - 42, 88, 24).build());
+                .dimensions(left + 32 + 4 * (buttonWidth + buttonGap), buttonY, buttonWidth, 30).build());
+        addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), b -> close())
+                .dimensions(left + panelWidth - 180, this.height - 48, 148, 30).build());
     }
 
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context, mouseX, mouseY, delta);
-        int panelWidth = Math.min(1040, this.width - 40);
+        int panelWidth = Math.min(1440, this.width - 48);
         int left = (this.width - panelWidth) / 2;
         context.fill(left, 20, left + panelWidth, this.height - 20, 0xF0141B27);
         context.fill(left, 20, left + panelWidth, 23, 0xFFFFC857);
@@ -107,7 +110,7 @@ public final class TrophiesScreen extends Screen {
         if (progress.claimed == null) progress.claimed = Set.of();
         if (progress.counters == null) progress.counters = Map.of();
         List<TrophyDefinition> trophies = visibleTrophies();
-        int y = 142, shown = 0;
+        int y = 170, shown = 0;
         for (int i = scroll; i < trophies.size(); i++) {
             TrophyDefinition trophy = trophies.get(i);
             if (y > this.height - 112) break;
@@ -124,7 +127,7 @@ public final class TrophiesScreen extends Screen {
             context.drawText(textRenderer, Text.translatable("screen.trophies.row", Text.literal(rarity),
                     Text.literal(progressLabel(trophy, progress)), Text.literal(String.valueOf(trophy.reward))),
                     left + 40, y + 40, 0xFF9DA8B8, false);
-            String mark = claimed ? "✓" : unlocked ? "!" : "○";
+            String mark = claimed ? "â" : unlocked ? "!" : "â";
             context.drawTextWithShadow(textRenderer, mark, left + panelWidth - 52, y + 18,
                     claimed ? 0xFF69E39A : unlocked ? 0xFFFFD76A : 0xFF7D8795);
             y += 72; shown++;

@@ -1,34 +1,35 @@
 {
-  "key.trophies.open": "فتح قائمة التورفيات",
-  "screen.trophies.title": "التورفيات",
-  "screen.trophies.settings": "إعدادات التورفيات",
-  "key.categories.misc": "متفرقات",
-  "screen.trophies.heading": "التورفيات",
-  "screen.trophies.search": "بحث",
-  "screen.trophies.search_hint": "ابحث عن تورفي...",
-  "screen.trophies.all": "الكل",
-  "screen.trophies.unlocked": "المفتوحة",
-  "screen.trophies.claim": "استلام",
-  "screen.trophies.waiting": "بانتظار بيانات العالم...",
-  "screen.trophies.none": "لم يتم العثور على تورفيات",
-  "screen.trophies.unlocked_heading": "التورفيات المفتوحة",
-  "screen.trophies.world_progress": "تقدمك في العالم",
-  "screen.trophies.conditions": "شروط",
-  "screen.trophies.row": "%s  •  %s  •  +%s خبرة",
-  "screen.trophies.settings_heading": "إعدادات التورفيات",
-  "screen.trophies.disable_all": "تعطيل جميع التورفيات: %s",
+  "key.trophies.open": "ÙØªØ­ ÙØ§Ø¦ÙØ© Ø§ÙØªÙØ±ÙÙØ§Øª",
+  "screen.trophies.title": "Ø§ÙØªÙØ±ÙÙØ§Øª",
+  "screen.trophies.settings": "Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§ÙØªÙØ±ÙÙØ§Øª",
+  "key.categories.misc": "ÙØªÙØ±ÙØ§Øª",
+  "screen.trophies.heading": "Ø§ÙØªÙØ±ÙÙØ§Øª",
+  "screen.trophies.search": "Ø¨Ø­Ø«",
+  "screen.trophies.search_hint": "Ø§Ø¨Ø­Ø« Ø¹Ù ØªÙØ±ÙÙ...",
+  "screen.trophies.all": "Ø§ÙÙÙ",
+  "screen.trophies.unlocked": "Ø§ÙÙÙØªÙØ­Ø©",
+  "screen.trophies.claim": "Ø§Ø³ØªÙØ§Ù",
+  "screen.trophies.waiting": "Ø¨Ø§ÙØªØ¸Ø§Ø± Ø¨ÙØ§ÙØ§Øª Ø§ÙØ¹Ø§ÙÙ...",
+  "screen.trophies.none": "ÙÙ ÙØªÙ Ø§ÙØ¹Ø«ÙØ± Ø¹ÙÙ ØªÙØ±ÙÙØ§Øª",
+  "screen.trophies.unlocked_heading": "Ø§ÙØªÙØ±ÙÙØ§Øª Ø§ÙÙÙØªÙØ­Ø©",
+  "screen.trophies.world_progress": "ØªÙØ¯ÙÙ ÙÙ Ø§ÙØ¹Ø§ÙÙ",
+  "screen.trophies.conditions": "Ø´Ø±ÙØ·",
+  "screen.trophies.row": "%s  â¢  %s  â¢  +%s Ø®Ø¨Ø±Ø©",
+  "screen.trophies.settings_heading": "Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§ÙØªÙØ±ÙÙØ§Øª",
+  "screen.trophies.disable_all": "ØªØ¹Ø·ÙÙ Ø¬ÙÙØ¹ Ø§ÙØªÙØ±ÙÙØ§Øª: %s",
   "screen.trophies.toggle_label": "%s: %s",
-  "screen.trophies.state.on": "مفعّل",
-  "screen.trophies.state.off": "معطّل",
-  "screen.trophies.setting.getting_wood": "جمع الخشب",
-  "screen.trophies.setting.stone_age": "العصر الحجري",
-  "screen.trophies.setting.iron_miner": "عصر الحديد",
-  "screen.trophies.setting.diamond_miner": "ألماس!",
-  "screen.trophies.setting.zombie_hunter": "صائد الزومبي",
-  "screen.trophies.setting.skeleton_hunter": "جامع العظام",
-  "screen.trophies.editor": "إنشاء تورفي مخصص",
-  "screen.trophies.editor.heading": "إنشاء تورفي جديد",
-  "screen.trophies.editor.add": "＋",
-  "screen.trophies.editor.create": "إنشاء التورفي",
-  "screen.trophies.editor.invalid_numbers": "تأكد من إدخال أرقام صحيحة للمكافأة والعدد."
+  "screen.trophies.state.on": "ÙÙØ¹ÙÙ",
+  "screen.trophies.state.off": "ÙØ¹Ø·ÙÙ",
+  "screen.trophies.setting.getting_wood": "Ø¬ÙØ¹ Ø§ÙØ®Ø´Ø¨",
+  "screen.trophies.setting.stone_age": "Ø§ÙØ¹ØµØ± Ø§ÙØ­Ø¬Ø±Ù",
+  "screen.trophies.setting.iron_miner": "Ø¹ØµØ± Ø§ÙØ­Ø¯ÙØ¯",
+  "screen.trophies.setting.diamond_miner": "Ø£ÙÙØ§Ø³!",
+  "screen.trophies.setting.zombie_hunter": "ØµØ§Ø¦Ø¯ Ø§ÙØ²ÙÙØ¨Ù",
+  "screen.trophies.setting.skeleton_hunter": "Ø¬Ø§ÙØ¹ Ø§ÙØ¹Ø¸Ø§Ù",
+  "screen.trophies.editor": "Ø¥ÙØ´Ø§Ø¡ ØªÙØ±ÙÙ ÙØ®ØµØµ",
+  "screen.trophies.editor.heading": "Ø¥ÙØ´Ø§Ø¡ ØªÙØ±ÙÙ Ø¬Ø¯ÙØ¯",
+  "screen.trophies.editor.add": "ï¼",
+  "screen.trophies.editor.create": "Ø¥ÙØ´Ø§Ø¡ Ø§ÙØªÙØ±ÙÙ",
+  "screen.trophies.editor.invalid_numbers": "ØªØ£ÙØ¯ ÙÙ Ø¥Ø¯Ø®Ø§Ù Ø£Ø±ÙØ§Ù ØµØ­ÙØ­Ø© ÙÙÙÙØ§ÙØ£Ø© ÙØ§ÙØ¹Ø¯Ø¯.",
+  "gui.done": "رجوع"
 }
