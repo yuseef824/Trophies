@@ -53,15 +53,15 @@ public final class TrophyTargetPickerScreen extends Screen {
         search.setChangedListener(s -> { scroll = 0; rebuildEntries(); });
         addDrawableChild(search);
         int gap = 14, tabW = (panel - 56 - gap * 2) / 3, tabY = 116;
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.picker.blocks"), b -> setCategory(Category.BLOCKS))
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.picker.blocks"), b -> setCategory(Category.BLOCKS))
                 .dimensions(left + 28, tabY, tabW, 34).build());
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.picker.mobs"), b -> setCategory(Category.MOBS))
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.picker.mobs"), b -> setCategory(Category.MOBS))
                 .dimensions(left + 28 + tabW + gap, tabY, tabW, 34).build());
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.picker.items"), b -> setCategory(Category.ITEMS))
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.picker.items"), b -> setCategory(Category.ITEMS))
                 .dimensions(left + 28 + 2 * (tabW + gap), tabY, tabW, 34).build());
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("gui.cancel"), b -> back())
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("gui.cancel"), b -> back())
                 .dimensions(width / 2 - 180, height - 46, 160, 32).build());
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.picker.select"), b -> choose())
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.picker.select"), b -> choose())
                 .dimensions(width / 2 + 20, height - 46, 160, 32).build());
         rebuildEntries();
     }

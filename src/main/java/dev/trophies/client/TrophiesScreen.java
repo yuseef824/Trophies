@@ -108,22 +108,22 @@ public final class TrophiesScreen extends Screen {
         int gap = 10;
         int actionW = (inner - gap * 2) / 3;
         int y = 112;
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.settings"),
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.settings"),
                 b -> { if (client != null) client.setScreen(new TrophiesSettingsScreen(this)); })
                 .dimensions(left + 24, y, actionW, 32).build());
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.claim"), b -> claimAvailableRewards())
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.claim"), b -> claimAvailableRewards())
                 .dimensions(left + 24 + actionW + gap, y, actionW, 32).build());
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.editor.add"),
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.editor.add"),
                 b -> { if (client != null) client.setScreen(new TrophyEditorScreen(this)); })
                 .dimensions(left + 24 + 2 * (actionW + gap), y, actionW, 32).build());
 
         int filterY = 150;
         int filterW = (inner - gap) / 2;
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.all"), b -> { unlockedOnly = false; scrollRow = 0; })
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.all"), b -> { unlockedOnly = false; scrollRow = 0; })
                 .dimensions(left + 24, filterY, filterW, 26).build());
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.unlocked"), b -> { unlockedOnly = true; scrollRow = 0; })
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.unlocked"), b -> { unlockedOnly = true; scrollRow = 0; })
                 .dimensions(left + 24 + filterW + gap, filterY, filterW, 26).build());
-        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("gui.done"), b -> close())
+        addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("gui.done"), b -> close())
                 .dimensions(width / 2 - 82, height - 42, 164, 28).build());
     }
 

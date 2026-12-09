@@ -24,19 +24,19 @@ public final class TrophyEditorScreen extends Screen {
  private Text modeText(){return Text.literal("LOGIC / "+(modeIndex==0?"ALL CONDITIONS (AND)":"ANY CONDITION (OR)"));}
  @Override protected void init(){scrolling.clear();baseY.clear();int panel=panelWidth(),left=(width-panel)/2,inner=panel-64,gap=34,col=(inner-gap)/2,x1=left+32,x2=x1+col+gap,y=126;
  title=field(x1,y,col,"Trophy name",48);description=field(x1,y+76,col,"Short description",160);
- rarityButton=addScroll(TrophyButtonWidget.builder(rarityText(),b->{rarityIndex=(rarityIndex+1)%4;b.setMessage(rarityText());}).dimensions(x1,y+152,col,38).build(),y+152);
+ rarityButton=addScroll(TrophyButtonWidget.trophyBuilder(rarityText(),b->{rarityIndex=(rarityIndex+1)%4;b.setMessage(rarityText());}).dimensions(x1,y+152,col,38).build(),y+152);
  reward=field(x1,y+228,col,"XP Reward (0 - 10000)",6);reward.setText("25");
- event1Button=addScroll(TrophyButtonWidget.builder(eventText(0),b->{event1Index=(event1Index+1)%3;b.setMessage(eventText(0));updateTargetVisibility();}).dimensions(x2,y,col,38).build(),y);
+ event1Button=addScroll(TrophyButtonWidget.trophyBuilder(eventText(0),b->{event1Index=(event1Index+1)%3;b.setMessage(eventText(0));updateTargetVisibility();}).dimensions(x2,y,col,38).build(),y);
  target1=field(x2,y+52,col-132,"Selected block / mob",100);target1.setEditable(false);
- target1Button=addScroll(TrophyButtonWidget.builder(Text.translatable("screen.trophies.picker.open"),b->openPicker(0)).dimensions(x2+col-122,y+52,122,30).build(),y+52);
+ target1Button=addScroll(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.picker.open"),b->openPicker(0)).dimensions(x2+col-122,y+52,122,30).build(),y+52);
  goal1=field(x2,y+96,col,"Goal",7);goal1.setText("1");
- modeButton=addScroll(TrophyButtonWidget.builder(modeText(),b->{modeIndex=1-modeIndex;b.setMessage(modeText());}).dimensions(x2,y+146,col,38).build(),y+146);
- addConditionButton=addScroll(TrophyButtonWidget.builder(Text.translatable("screen.trophies.editor.add_condition"),b->{secondCondition=!secondCondition;updateTargetVisibility();}).dimensions(x2,y+196,col,38).build(),y+196);
- event2Button=addScroll(TrophyButtonWidget.builder(eventText(1),b->{event2Index=(event2Index+1)%3;b.setMessage(eventText(1));updateTargetVisibility();}).dimensions(x2,y+258,col,38).build(),y+258);
+ modeButton=addScroll(TrophyButtonWidget.trophyBuilder(modeText(),b->{modeIndex=1-modeIndex;b.setMessage(modeText());}).dimensions(x2,y+146,col,38).build(),y+146);
+ addConditionButton=addScroll(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.editor.add_condition"),b->{secondCondition=!secondCondition;updateTargetVisibility();}).dimensions(x2,y+196,col,38).build(),y+196);
+ event2Button=addScroll(TrophyButtonWidget.trophyBuilder(eventText(1),b->{event2Index=(event2Index+1)%3;b.setMessage(eventText(1));updateTargetVisibility();}).dimensions(x2,y+258,col,38).build(),y+258);
  target2=field(x2,y+310,col-132,"Selected block / mob",100);target2.setEditable(false);
- target2Button=addScroll(TrophyButtonWidget.builder(Text.translatable("screen.trophies.picker.open"),b->openPicker(1)).dimensions(x2+col-122,y+310,122,30).build(),y+310);
+ target2Button=addScroll(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.picker.open"),b->openPicker(1)).dimensions(x2+col-122,y+310,122,30).build(),y+310);
  goal2=field(x2,y+354,col,"Goal",7);goal2.setText("1");
- int fy=height-44;addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.editor.create"),b->create()).dimensions(left+32,fy,col,32).build());addDrawableChild(TrophyButtonWidget.builder(Text.translatable("gui.back"),b->close()).dimensions(x2,fy,col,32).build());updateTargetVisibility();}
+ int fy=height-44;addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("screen.trophies.editor.create"),b->create()).dimensions(left+32,fy,col,32).build());addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("gui.back"),b->close()).dimensions(x2,fy,col,32).build());updateTargetVisibility();}
  private void updateTargetVisibility(){if(target1==null)return;boolean first=event1Index!=2;target1.visible=first;target1Button.visible=first;if(event2Button!=null){event2Button.visible=secondCondition;boolean second=secondCondition&&event2Index!=2;target2.visible=second;target2Button.visible=second;goal2.visible=secondCondition;}if(addConditionButton!=null)addConditionButton.setMessage(Text.translatable(secondCondition?"screen.trophies.editor.remove_condition":"screen.trophies.editor.add_condition"));contentHeight=secondCondition?394:268;}
  private void openPicker(int i){if(client==null)return;TextFieldWidget f=i==0?target1:target2;client.setScreen(new TrophyTargetPickerScreen(this,f.getText(),id->f.setText(id)));}
  private TrophyCondition condition(int i){TrophyCondition c=new TrophyCondition();int e=i==0?event1Index:event2Index;c.event=EVENTS[e];c.target=e==2?"any":(i==0?target1:target2).getText().trim();c.goal=Integer.parseInt((i==0?goal1:goal2).getText().trim());return c;}

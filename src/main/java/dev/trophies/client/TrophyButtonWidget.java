@@ -9,7 +9,7 @@ public final class TrophyButtonWidget extends ButtonWidget {
     private TrophyButtonWidget(int x, int y, int width, int height, Text message, PressAction action) {
         super(x, y, width, height, message, action, DEFAULT_NARRATION_SUPPLIER);
     }
-    public static Builder builder(Text message, PressAction action) { return new Builder(message, action); }
+    public static Builder trophyBuilder(Text message, PressAction action) { return new Builder(message, action); }
 
     @Override
     public void renderWidget(DrawContext context, int mouseX, int mouseY, float delta) {
