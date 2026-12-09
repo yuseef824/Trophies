@@ -48,6 +48,18 @@ public final class TrophiesScreen extends Screen {
         return result;
     }
 
+    private void claimAvailableRewards() {
+        TrophySnapshot current = snapshot();
+        if (current == null || current.progress == null || current.trophies == null
+                || current.progress.unlocked == null || client == null || client.player == null) return;
+        Set<String> claimed = current.progress.claimed == null ? Set.of() : current.progress.claimed;
+        for (TrophyDefinition trophy : current.trophies) {
+            if (current.progress.unlocked.contains(trophy.id) && !claimed.contains(trophy.id)) {
+                ClientPlayNetworking.send(new TrophyClaimPayload(trophy.id));
+            }
+        }
+    }
+
     @Override
     protected void init() {
         int panelWidth = Math.min(390, this.width - 24);
@@ -56,14 +68,16 @@ public final class TrophiesScreen extends Screen {
         search.setPlaceholder(Text.literal("Search trophies..."));
         addDrawableChild(search);
         addDrawableChild(ButtonWidget.builder(Text.literal("All"), b -> { unlockedOnly = false; scroll = 0; })
-                .dimensions(left + 14, 74, 76, 20).build());
+                .dimensions(left + 14, 74, 54, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Unlocked"), b -> { unlockedOnly = true; scroll = 0; })
-                .dimensions(left + 96, 74, 90, 20).build());
+                .dimensions(left + 72, 74, 80, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Settings"), b -> {
             if (client != null) client.setScreen(new TrophiesSettingsScreen(this));
-        }).dimensions(left + 192, 74, 76, 20).build());
+        }).dimensions(left + 158, 74, 72, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Claim"), b -> claimAvailableRewards())
+                .dimensions(left + 236, 74, 78, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Close"), b -> close())
-                .dimensions(left + panelWidth - 90, this.height - 34, 76, 20).build());
+                .dimensions(left + panelWidth - 88, this.height - 34, 74, 20).build());
     }
 
     @Override
@@ -82,6 +96,7 @@ public final class TrophiesScreen extends Screen {
         }
         PlayerTrophyProgress progress = snapshot.progress == null ? new PlayerTrophyProgress() : snapshot.progress;
         if (progress.unlocked == null) progress.unlocked = Set.of();
+        if (progress.claimed == null) progress.claimed = Set.of();
         if (progress.counters == null) progress.counters = java.util.Map.of();
         List<TrophyDefinition> trophies = visibleTrophies();
         int y = 106;
@@ -90,6 +105,7 @@ public final class TrophiesScreen extends Screen {
             TrophyDefinition trophy = trophies.get(i);
             if (y > this.height - 66) break;
             boolean unlocked = progress.unlocked.contains(trophy.id);
+            boolean claimed = progress.claimed.contains(trophy.id);
             String rarity = trophy.rarity == null ? "BRONZE" : trophy.rarity.toUpperCase(Locale.ROOT);
             int color = switch (rarity) {
                 case "SILVER" -> 0xFFC8D0DA;
@@ -107,8 +123,9 @@ public final class TrophiesScreen extends Screen {
             context.drawText(textRenderer, rarity + "  •  " + Math.min(count, goal) + "/" + goal
                             + "  •  +" + trophy.reward + " XP",
                     left + 25, y + 28, 0xFF9DA8B8, false);
-            context.drawTextWithShadow(textRenderer, unlocked ? "✓" : "○",
-                    left + panelWidth - 31, y + 10, unlocked ? 0xFF69E39A : 0xFF7D8795);
+            String mark = claimed ? "✓" : unlocked ? "!" : "○";
+            context.drawTextWithShadow(textRenderer, mark, left + panelWidth - 31, y + 10,
+                    claimed ? 0xFF69E39A : unlocked ? 0xFFFFD76A : 0xFF7D8795);
             y += 51;
             shown++;
         }
