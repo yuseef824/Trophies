@@ -148,7 +148,7 @@ public final class TrophyTargetPickerScreen extends Screen {
             context.fill(x, y, x + tileWidth, y + (selected ? 3 : 1), selected ? 0xFFE1BD72 : 0xFF465466);
             context.drawItem(entry.icon, x + 7, y + 15);
             context.drawTextWithShadow(textRenderer,
-                    textRenderer.trimToWidth(Text.literal(entry.label), tileWidth - 36),
+                    textRenderer.trimToWidth(entry.label, tileWidth - 36),
                     x + 31, y + 19, 0xFFE8EDF5);
             if (mouseX >= x && mouseX <= x + tileWidth && mouseY >= y && mouseY <= y + 48)
                 context.fill(x, y + 46, x + tileWidth, y + 48, 0xFFE1BD72);
