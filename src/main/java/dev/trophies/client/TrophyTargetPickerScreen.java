@@ -64,10 +64,7 @@ public final class TrophyTargetPickerScreen extends Screen {
     }
 
     private void setCategory(Category next) {
-        category = next;
-        scrollPx = 0;
-        models.clear();
-        rebuild();
+        category = next; scrollPx = 0; models.clear(); rebuild();
     }
 
     private boolean matches(Identifier id, String label, String q) {
@@ -109,12 +106,8 @@ public final class TrophyTargetPickerScreen extends Screen {
     }
 
     private void choose() {
-        if (selectedId != null && !selectedId.isBlank()) {
-            selection.accept(selectedId);
-            back();
-        }
+        if (selectedId != null && !selectedId.isBlank()) { selection.accept(selectedId); back(); }
     }
-
     private void back() { if (client != null) client.setScreen(parent); }
 
     private LivingEntity model(Entry entry) {
@@ -123,9 +116,7 @@ public final class TrophyTargetPickerScreen extends Screen {
         try {
             Entity raw = entry.type.create(client.world, SpawnReason.SPAWN_EGG);
             if (raw instanceof LivingEntity living) {
-                living.setYaw(-25);
-                living.setPitch(0);
-                living.setHeadYaw(-25);
+                living.setYaw(-25); living.setPitch(0); living.setHeadYaw(-25);
                 models.put(entry.id, living);
                 return living;
             }
@@ -136,22 +127,20 @@ public final class TrophyTargetPickerScreen extends Screen {
     @Override public void render(DrawContext c, int mx, int my, float delta) {
         renderBackground(c, mx, my, delta);
         TrophyUi.frame(this, c, "CHOOSE BLOCK OR MOB", "Search by part of a name • Results update as you type");
+        int l = TrophyUi.left(this), w = TrophyUi.panelWidth(this), inner = w - 40;
+        c.fill(l + 12, 60, l + w - 12, 136, TrophyUi.CARD);
+        c.fill(l + 12, 60, l + w - 12, 62, TrophyUi.EDGE);
         super.render(c, mx, my, delta);
 
-        int l = TrophyUi.left(this), w = TrophyUi.panelWidth(this), inner = w - 40;
         cols = Math.max(2, Math.min(8, inner / 150));
         int gap = 8;
         tileW = (inner - gap * (cols - 1)) / cols;
-        gridX = l + 20;
-        gridY = 143;
-        tileH = 66;
+        gridX = l + 20; gridY = 143; tileH = 66;
         int rowStep = tileH + gap, bottom = height - 55;
         int rows = (current.size() + cols - 1) / cols;
         int max = Math.max(0, rows * rowStep - (bottom - gridY));
         scrollPx = Math.max(0, Math.min(scrollPx, max));
 
-        c.fill(l + 12, 60, l + w - 12, 136, TrophyUi.CARD);
-        c.fill(l + 12, 60, l + w - 12, 62, TrophyUi.EDGE);
         c.enableScissor(l + 12, gridY, l + w - 12, bottom);
         for (int i = 0; i < current.size(); i++) {
             Entry e = current.get(i);
@@ -172,9 +161,8 @@ public final class TrophyTargetPickerScreen extends Screen {
                     SpawnEggItem egg = SpawnEggItem.forEntity(e.type);
                     c.drawItem(egg == null ? new ItemStack(Items.BARRIER) : new ItemStack(egg), x + 22, y + 24);
                 }
-            } else {
-                c.drawItem(e.icon, x + 23, y + 24);
-            }
+            } else c.drawItem(e.icon, x + 23, y + 24);
+
             String label = textRenderer.trimToWidth(e.label, Math.max(30, tileW - 72));
             c.drawTextWithShadow(textRenderer, label, x + 65, y + 28, selected ? TrophyUi.GOLD : TrophyUi.TEXT);
             if (selected) c.drawTextWithShadow(textRenderer, "✓", x + tileW - 13, y + 6, TrophyUi.GOLD);
