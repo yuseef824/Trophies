@@ -1,4 +1,5 @@
 package dev.trophies.client;
+
 import com.google.gson.Gson;
 import dev.trophies.network.TrophyCreatePayload;
 import dev.trophies.progress.TrophyCondition;
@@ -6,43 +7,176 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.text.Text;
+
 import java.util.ArrayList;
 import java.util.List;
+
 public final class TrophyEditorScreen extends Screen {
- private static final Gson GSON=new Gson();private static final String[] EVENTS={"block_break","entity_kill","world_join"},EVENT_LABELS={"Blocks Mined","Mobs Defeated","World Joined"},RARITIES={"BRONZE","SILVER","GOLD","PLATINUM"},RARITY_LABELS={"Bronze","Silver","Gold","Platinum"};
- private final Screen parent;private final List<ClickableWidget> scrolling=new ArrayList<>();private final List<Integer> baseY=new ArrayList<>();
- private TextFieldWidget title,description,reward,target1,goal1,target2,goal2;private ButtonWidget event1Button,event2Button,target1Button,target2Button,rarityButton,modeButton,addConditionButton;private int event1Index,event2Index,rarityIndex,modeIndex,scroll,contentHeight;private boolean secondCondition;
- public TrophyEditorScreen(Screen parent){super(Text.translatable("screen.trophies.editor"));this.parent=parent;}
- private int panelWidth(){return Math.min(1480,width-40);}
- private <T extends ClickableWidget>T addScroll(T w,int y){addDrawableChild(w);scrolling.add(w);baseY.add(y);return w;}
- private TextFieldWidget field(int x,int y,int w,String hint,int max){TextFieldWidget f=new TextFieldWidget(textRenderer,x,y,w,30,Text.literal(hint));f.setPlaceholder(Text.literal(hint));f.setMaxLength(max);return addScroll(f,y);}
- private Text eventText(int i){int e=i==0?event1Index:event2Index;return Text.literal((i==0?"CONDITION 01 / ":"CONDITION 02 / ")+EVENT_LABELS[e]);}
- private Text rarityText(){return Text.literal("RARITY / "+RARITY_LABELS[rarityIndex]);}
- private Text modeText(){return Text.literal("LOGIC / "+(modeIndex==0?"ALL CONDITIONS (AND)":"ANY CONDITION (OR)"));}
- @Override protected void init(){scrolling.clear();baseY.clear();int panel=panelWidth(),left=(width-panel)/2,inner=panel-64,gap=34,col=(inner-gap)/2,x1=left+32,x2=x1+col+gap,y=126;
- title=field(x1,y,col,"Trophy name",48);description=field(x1,y+76,col,"Short description",160);
- rarityButton=addScroll(ButtonWidget.builder(rarityText(),b->{rarityIndex=(rarityIndex+1)%4;b.setMessage(rarityText());}).dimensions(x1,y+152,col,38).build(),y+152);
- reward=field(x1,y+228,col,"XP Reward (0 - 10000)",6);reward.setText("25");
- event1Button=addScroll(ButtonWidget.builder(eventText(0),b->{event1Index=(event1Index+1)%3;b.setMessage(eventText(0));updateTargetVisibility();}).dimensions(x2,y,col,38).build(),y);
- target1=field(x2,y+52,col-132,"Selected block / mob",100);target1.setEditable(false);
- target1Button=addScroll(ButtonWidget.builder(Text.translatable("screen.trophies.picker.open"),b->openPicker(0)).dimensions(x2+col-122,y+52,122,30).build(),y+52);
- goal1=field(x2,y+96,col,"Goal",7);goal1.setText("1");
- modeButton=addScroll(ButtonWidget.builder(modeText(),b->{modeIndex=1-modeIndex;b.setMessage(modeText());}).dimensions(x2,y+146,col,38).build(),y+146);
- addConditionButton=addScroll(ButtonWidget.builder(Text.translatable("screen.trophies.editor.add_condition"),b->{secondCondition=!secondCondition;updateTargetVisibility();}).dimensions(x2,y+196,col,38).build(),y+196);
- event2Button=addScroll(ButtonWidget.builder(eventText(1),b->{event2Index=(event2Index+1)%3;b.setMessage(eventText(1));updateTargetVisibility();}).dimensions(x2,y+258,col,38).build(),y+258);
- target2=field(x2,y+310,col-132,"Selected block / mob",100);target2.setEditable(false);
- target2Button=addScroll(ButtonWidget.builder(Text.translatable("screen.trophies.picker.open"),b->openPicker(1)).dimensions(x2+col-122,y+310,122,30).build(),y+310);
- goal2=field(x2,y+354,col,"Goal",7);goal2.setText("1");
- int fy=height-44;addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.editor.create"),b->create()).dimensions(left+32,fy,col,32).build());addDrawableChild(ButtonWidget.builder(Text.translatable("gui.back"),b->close()).dimensions(x2,fy,col,32).build());updateTargetVisibility();}
- private void updateTargetVisibility(){if(target1==null)return;boolean first=event1Index!=2;target1.visible=first;target1Button.visible=first;if(event2Button!=null){event2Button.visible=secondCondition;boolean second=secondCondition&&event2Index!=2;target2.visible=second;target2Button.visible=second;goal2.visible=secondCondition;}if(addConditionButton!=null)addConditionButton.setMessage(Text.translatable(secondCondition?"screen.trophies.editor.remove_condition":"screen.trophies.editor.add_condition"));contentHeight=secondCondition?394:268;}
- private void openPicker(int i){if(client==null)return;TextFieldWidget f=i==0?target1:target2;client.setScreen(new TrophyTargetPickerScreen(this,f.getText(),id->f.setText(id)));}
- private TrophyCondition condition(int i){TrophyCondition c=new TrophyCondition();int e=i==0?event1Index:event2Index;c.event=EVENTS[e];c.target=e==2?"any":(i==0?target1:target2).getText().trim();c.goal=Integer.parseInt((i==0?goal1:goal2).getText().trim());return c;}
- private void create(){try{if(title.getText().isBlank()||description.getText().isBlank())throw new IllegalArgumentException();int xp=Integer.parseInt(reward.getText().trim());if(xp<0||xp>10000)throw new IllegalArgumentException();List<TrophyCondition> cs=new ArrayList<>();cs.add(condition(0));if(secondCondition)cs.add(condition(1));for(TrophyCondition c:cs)if(c.goal<1||c.goal>100000||(!c.event.equals("world_join")&&c.target.isBlank()))throw new IllegalArgumentException();ClientPlayNetworking.send(new TrophyCreatePayload(title.getText().trim(),description.getText().trim(),RARITIES[rarityIndex],xp,modeIndex==0?"AND":"OR",GSON.toJson(cs)));if(client!=null)client.setScreen(parent);}catch(RuntimeException ex){if(client!=null&&client.player!=null)client.player.sendMessage(Text.translatable("screen.trophies.editor.invalid_numbers"),false);}}
- @Override public void render(DrawContext c,int mx,int my,float delta){renderBackground(c,mx,my,delta);int panel=panelWidth(),left=(width-panel)/2;c.fill(left,14,left+panel,height-10,0xF0101723);c.fill(left,14,left+panel,18,0xFFFFC857);c.drawCenteredTextWithShadow(textRenderer,Text.literal("CreateCustomTrophy"),width/2,30,0xFFFFD36B);c.drawTextWithShadow(textRenderer,Text.literal("TROPHY DETAILS"),left+32,92,0xFFB8C4D3);c.drawTextWithShadow(textRenderer,Text.literal("CONDITIONS"),left+panel/2+20,92,0xFFB8C4D3);
- int top=116,bottom=height-56,max=Math.max(0,contentHeight-(bottom-top));scroll=Math.max(0,Math.min(scroll,max));for(int i=0;i<scrolling.size();i++){ClickableWidget w=scrolling.get(i);int y=baseY.get(i)-scroll;w.setY(y);w.visible=y>=top&&y+w.getHeight()<=bottom;}super.render(c,mx,my,delta);}
- @Override public boolean mouseScrolled(double x,double y,double h,double amount){int panel=panelWidth(),left=(width-panel)/2;if(x>=left&&x<=left+panel&&y>=110&&y<=height-56){scroll=Math.max(0,scroll+(amount<0?32:-32));return true;}return super.mouseScrolled(x,y,h,amount);}
- @Override public void close(){if(client!=null)client.setScreen(parent);}@Override public boolean shouldPause(){return false;}
+    private static final Gson GSON = new Gson();
+    private static final String[] EVENTS = {"block_break", "entity_kill", "world_join"};
+    private static final String[] EVENT_LABELS = {"Break block", "Defeat mob", "Join world"};
+    private static final String[] RARITIES = {"BRONZE", "SILVER", "GOLD", "PLATINUM"};
+    private static final String[] RARITY_LABELS = {"Bronze", "Silver", "Gold", "Platinum"};
+
+    private final Screen parent;
+    private TextFieldWidget title, description, target1, goal1, target2, goal2, reward;
+    private ButtonWidget event1Button, event2Button, target1Button, target2Button, rarityButton, modeButton, addConditionButton;
+    private int event1Index, event2Index, rarityIndex, modeIndex;
+    private boolean secondCondition;
+
+    public TrophyEditorScreen(Screen parent) {
+        super(Text.translatable("screen.trophies.editor"));
+        this.parent = parent;
+    }
+
+    @Override
+    protected void init() {
+        clearChildren();
+        int panel = Math.min(1000, width - 32);
+        int left = (width - panel) / 2;
+        int gap = 28;
+        int col = (panel - 3 * 24 - gap) / 2;
+        int x1 = left + 24;
+        int x2 = x1 + col + gap;
+        int top = Math.max(24, (height - 430) / 2);
+
+        title = field(x1, top + 66, col, "Trophy name", 48);
+        description = field(x1, top + 116, col, "Description", 120);
+        rarityButton = addDrawableChild(TrophyButtonWidget.builder(rarityText(), b -> {
+            rarityIndex = (rarityIndex + 1) % RARITIES.length;
+            b.setMessage(rarityText());
+        }).dimensions(x1, top + 166, col, 28).build());
+        reward = field(x1, top + 216, col, "XP reward (0–10000)", 6);
+        reward.setText("25");
+
+        event1Button = addDrawableChild(TrophyButtonWidget.builder(eventText(0), b -> {
+            event1Index = (event1Index + 1) % EVENTS.length;
+            b.setMessage(eventText(0));
+            updateTargetControls();
+        }).dimensions(x2, top + 66, col, 28).build());
+        target1 = field(x2, top + 102, col - 112, "Selected block / mob", 96);
+        target1.setEditable(false);
+        target1Button = addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.picker.open"),
+                b -> openPicker(0)).dimensions(x2 + col - 104, top + 102, 104, 22).build());
+        goal1 = field(x2, top + 134, col, "Goal", 6);
+        goal1.setText("1");
+
+        modeButton = addDrawableChild(TrophyButtonWidget.builder(modeText(), b -> {
+            modeIndex = 1 - modeIndex;
+            b.setMessage(modeText());
+        }).dimensions(x2, top + 170, col, 28).build());
+
+        addConditionButton = addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.editor.add_condition"), b -> {
+            secondCondition = !secondCondition;
+            b.setMessage(Text.translatable(secondCondition
+                    ? "screen.trophies.editor.remove_condition" : "screen.trophies.editor.add_condition"));
+            updateTargetControls();
+        }).dimensions(x2, top + 204, col, 28).build());
+
+        event2Button = addDrawableChild(TrophyButtonWidget.builder(eventText(1), b -> {
+            event2Index = (event2Index + 1) % EVENTS.length;
+            b.setMessage(eventText(1));
+            updateTargetControls();
+        }).dimensions(x2, top + 240, col, 28).build());
+        target2 = field(x2, top + 276, col - 112, "Selected block / mob", 96);
+        target2.setEditable(false);
+        target2Button = addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.picker.open"),
+                b -> openPicker(1)).dimensions(x2 + col - 104, top + 276, 104, 22).build());
+        goal2 = field(x2, top + 308, col, "Goal", 6);
+        goal2.setText("1");
+
+        int footerY = Math.min(height - 42, top + 366);
+        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("screen.trophies.editor.create"), b -> create())
+                .dimensions(x1, footerY, col, 30).build());
+        addDrawableChild(TrophyButtonWidget.builder(Text.translatable("gui.back"), b -> close())
+                .dimensions(x2, footerY, col, 30).build());
+
+        updateTargetControls();
+    }
+
+    private TextFieldWidget field(int x, int y, int w, String hint, int max) {
+        TextFieldWidget f = new TextFieldWidget(textRenderer, x, y, w, 24, Text.literal(hint));
+        f.setPlaceholder(Text.literal(hint));
+        f.setMaxLength(max);
+        addDrawableChild(f);
+        return f;
+    }
+
+    private Text eventText(int i) {
+        int index = i == 0 ? event1Index : event2Index;
+        return Text.literal((i == 0 ? "CONDITION 1  ·  " : "CONDITION 2  ·  ") + EVENT_LABELS[index]);
+    }
+
+    private Text rarityText() { return Text.literal("RARITY  ·  " + RARITY_LABELS[rarityIndex]); }
+    private Text modeText() { return Text.literal("LOGIC  ·  " + (modeIndex == 0 ? "ALL (AND)" : "ANY (OR)")); }
+
+    private void updateTargetControls() {
+        if (target1 == null) return;
+        boolean firstNeedsTarget = event1Index != 2;
+        target1.visible = firstNeedsTarget;
+        target1Button.visible = firstNeedsTarget;
+        goal1.visible = true;
+        if (event2Button != null) {
+            event2Button.visible = secondCondition;
+            target2.visible = secondCondition && event2Index != 2;
+            target2Button.visible = secondCondition && event2Index != 2;
+            goal2.visible = secondCondition;
+        }
+    }
+
+    private void openPicker(int condition) {
+        if (client == null) return;
+        TextFieldWidget field = condition == 0 ? target1 : target2;
+        client.setScreen(new TrophyTargetPickerScreen(this, field.getText(), id -> field.setText(id)));
+    }
+
+    private TrophyCondition condition(int index) {
+        TrophyCondition c = new TrophyCondition();
+        int event = index == 0 ? event1Index : event2Index;
+        c.event = EVENTS[event];
+        c.target = event == 2 ? "any" : (index == 0 ? target1 : target2).getText().trim();
+        c.goal = Integer.parseInt((index == 0 ? goal1 : goal2).getText().trim());
+        return c;
+    }
+
+    private void create() {
+        try {
+            if (title.getText().isBlank() || description.getText().isBlank()) throw new IllegalArgumentException();
+            int xp = Integer.parseInt(reward.getText().trim());
+            List<TrophyCondition> conditions = new ArrayList<>();
+            conditions.add(condition(0));
+            if (secondCondition) conditions.add(condition(1));
+            for (TrophyCondition c : conditions) {
+                if (c.goal < 1 || c.goal > 100000
+                        || (!c.event.equals("world_join") && c.target.isBlank())) throw new IllegalArgumentException();
+            }
+            ClientPlayNetworking.send(new TrophyCreatePayload(title.getText().trim(), description.getText().trim(),
+                    RARITIES[rarityIndex], xp, modeIndex == 0 ? "AND" : "OR", GSON.toJson(conditions)));
+            if (client != null) client.setScreen(parent);
+        } catch (RuntimeException ex) {
+            if (client != null && client.player != null) {
+                client.player.sendMessage(Text.translatable("screen.trophies.editor.invalid_numbers"), false);
+            }
+        }
+    }
+
+    @Override
+    public void render(DrawContext c, int mx, int my, float delta) {
+        renderBackground(c, mx, my, delta);
+        int panel = Math.min(1000, width - 32);
+        int left = (width - panel) / 2;
+        int top = Math.max(24, (height - 430) / 2);
+        c.fill(left, top, left + panel, Math.min(height - 18, top + 414), 0xF0141B27);
+        c.fill(left, top, left + panel, top + 3, 0xFFB99A62);
+        c.drawCenteredTextWithShadow(textRenderer, Text.translatable("screen.trophies.editor.heading"),
+                width / 2, top + 14, 0xFFE8D7B0);
+        c.drawTextWithShadow(textRenderer, Text.literal("TROPHY DETAILS"), left + 24, top + 46, 0xFFB7C1CF);
+        c.drawTextWithShadow(textRenderer, Text.literal("CONDITIONS"), left + panel / 2 + 14, top + 46, 0xFFB7C1CF);
+        super.render(c, mx, my, delta);
+    }
+
+    @Override public void close() { if (client != null) client.setScreen(parent); }
+    @Override public boolean shouldPause() { return false; }
 }
