@@ -80,34 +80,27 @@ public final class TrophyProgressManager {
     public void recordEvent(ServerPlayerEntity player, String event, String target) {
         PlayerTrophyProgress data = players.computeIfAbsent(player.getUuidAsString(), ignored -> new PlayerTrophyProgress());
         boolean changed = false;
-
         for (TrophyDefinition trophy : definitions) {
             if (trophy.id == null || trophy.event == null || trophy.target == null) continue;
+            if (!TrophySettings.isEnabled(trophy.id)) continue;
             if (!trophy.event.equals(event) || !targetMatches(trophy.target, target)) continue;
             if (data.unlocked.contains(trophy.id)) continue;
-
-            String counterKey = trophy.id;
-            int count = data.counters.getOrDefault(counterKey, 0) + 1;
-            data.counters.put(counterKey, count);
+            int count = data.counters.getOrDefault(trophy.id, 0) + 1;
+            data.counters.put(trophy.id, count);
             changed = true;
-
-            int goal = Math.max(1, trophy.goal);
-            if (count >= goal) {
+            if (count >= Math.max(1, trophy.goal)) {
                 data.unlocked.add(trophy.id);
                 player.sendMessage(Text.literal("§6🏆 Trophy unlocked: §f" + trophy.title), false);
                 player.sendMessage(Text.literal("§7" + trophy.description), false);
                 TrophiesMod.LOGGER.info("Player {} unlocked trophy {}.", player.getName().getString(), trophy.id);
             }
         }
-
         if (changed && player.getServer() != null) save(player.getServer());
     }
 
     private boolean targetMatches(String required, String actual) {
         if ("any".equals(required)) return true;
-        if ("any_log".equals(required)) {
-            return actual.endsWith("_log") || actual.endsWith("_wood") || actual.endsWith("_stem") || actual.endsWith("_hyphae");
-        }
+        if ("any_log".equals(required)) return actual.endsWith("_log") || actual.endsWith("_wood") || actual.endsWith("_stem") || actual.endsWith("_hyphae");
         if ("any_ore".equals(required)) return actual.endsWith("_ore");
         return required.equals(actual);
     }
