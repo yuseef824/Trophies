@@ -22,25 +22,30 @@ public final class TrophiesSettingsScreen extends Screen {
         this.parent = parent;
     }
 
+    private int panelWidth() {
+        return Math.max(320, Math.min(1260, width - 48));
+    }
+
     @Override
     protected void init() {
-        int panelWidth = Math.min(1120, width - 48);
-        int left = (width - panelWidth) / 2;
-        int gap = 16;
-        int colWidth = (panelWidth - gap) / 2;
-        int buttonHeight = Math.max(26, Math.min(42, (height - 220) / 4));
-        int top = 82;
+        int panel = panelWidth();
+        int left = (width - panel) / 2;
+        int gap = 18;
+        int colWidth = (panel - gap) / 2;
+        int buttonHeight = Math.max(38, Math.min(58, (height - 360) / 4));
+        int top = 112;
 
         addDrawableChild(ButtonWidget.builder(allLabel(), button -> {
             TrophySettings.toggleAll();
             button.setMessage(allLabel());
-        }).dimensions(left, top, panelWidth, buttonHeight).build());
+        }).dimensions(left, top, panel, buttonHeight).build());
 
+        int gridTop = top + buttonHeight + 22;
         for (int i = 0; i < TOGGLES.length; i++) {
             int col = i % 2;
             int row = i / 2;
             int x = left + col * (colWidth + gap);
-            int y = top + buttonHeight + 16 + row * (buttonHeight + 12);
+            int y = gridTop + row * (buttonHeight + 16);
             String id = TOGGLES[i][0];
             String titleKey = TOGGLES[i][1];
             addDrawableChild(ButtonWidget.builder(toggleLabel(id, titleKey), button -> {
@@ -50,7 +55,7 @@ public final class TrophiesSettingsScreen extends Screen {
         }
 
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), button -> close())
-                .dimensions(width / 2 - 100, height - 52, 200, 32).build());
+                .dimensions(width / 2 - 110, height - 62, 220, 38).build());
     }
 
     private Text stateLabel(String id) {
@@ -70,10 +75,10 @@ public final class TrophiesSettingsScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context, mouseX, mouseY, delta);
-        int panelWidth = Math.min(1160, width - 32);
-        int left = (width - panelWidth) / 2;
-        context.fill(left - 8, 18, left + panelWidth + 8, height - 18, 0xE8121824);
-        context.fill(left - 8, 18, left + panelWidth + 8, 22, 0xFFFFD76A);
+        int panel = panelWidth();
+        int left = (width - panel) / 2;
+        context.fill(left - 8, 18, left + panel + 8, height - 18, 0xE8121824);
+        context.fill(left - 8, 18, left + panel + 8, 22, 0xFFFFD76A);
         context.drawCenteredTextWithShadow(textRenderer,
                 Text.translatable("screen.trophies.settings_heading"), width / 2, 42, 0xFFFFD76A);
         super.render(context, mouseX, mouseY, delta);
