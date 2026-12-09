@@ -8,6 +8,7 @@ import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.SpawnGroup;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -88,6 +89,7 @@ public final class TrophyTargetPickerScreen extends Screen {
         } else {
             for (Identifier id : Registries.ENTITY_TYPE.getIds()) {
                 EntityType<?> type = Registries.ENTITY_TYPE.get(id);
+                if (type.getSpawnGroup() == SpawnGroup.MISC) continue;
                 String label = type.getName().getString();
                 if (matches(id, label, query)) entries.add(new Entry(id.toString(), label, ItemStack.EMPTY, type));
             }
@@ -150,8 +152,8 @@ public final class TrophyTargetPickerScreen extends Screen {
             if (category == Category.MOBS) {
                 LivingEntity mob = modelFor(e);
                 if (mob != null) {
-                    c.enableScissor(x + 4, y + 4, x + 58, y + 55);
-                    InventoryScreen.drawEntity(c, x + 4, y + 2, x + 58, y + 56, 24, 0.0F, 0.0F, 0.0F, mob);
+                    c.enableScissor(x + 4, y + 4, x + 58, y + 43);
+                    InventoryScreen.drawEntity(c, x + 4, y - 5, x + 58, y + 60, 32, 0.0F, 0.0F, 0.0F, mob);
                     c.disableScissor();
                 } else c.drawItem(new ItemStack(Items.BARRIER), x + 18, y + 22);
             } else c.drawItem(e.icon, x + 18, y + 22);
