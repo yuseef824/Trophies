@@ -23,7 +23,9 @@ public final class TrophyEditorScreen extends Screen {
     private final Screen parent;
     private final List<ClickableWidget> contentWidgets = new ArrayList<>();
     private final List<Integer> originalY = new ArrayList<>();
+    private final List<Boolean> baseVisible = new ArrayList<>();
     private TextFieldWidget title, description, reward, target1, goal1, target2, goal2;
+    private ClickableWidget picker1Button, picker2Button, event2Button;
     private int event1, event2, rarity, logic, scroll, contentBottom;
     private boolean secondCondition;
 
@@ -41,6 +43,7 @@ public final class TrophyEditorScreen extends Screen {
         addDrawableChild(widget);
         contentWidgets.add(widget);
         originalY.add(y);
+        baseVisible.add(true);
         return widget;
     }
 
@@ -51,8 +54,13 @@ public final class TrophyEditorScreen extends Screen {
         return addContent(f, y);
     }
 
-    private void button(int x, int y, int w, int h, Text label, net.minecraft.client.gui.widget.ButtonWidget.PressAction action) {
-        addContent(TrophyButtonWidget.trophyBuilder(label, action).dimensions(x, y, w, h).build(), y);
+    private TrophyButtonWidget button(int x, int y, int w, int h, Text label, net.minecraft.client.gui.widget.ButtonWidget.PressAction action) {
+        return addContent(TrophyButtonWidget.trophyBuilder(label, action).dimensions(x, y, w, h).build(), y);
+    }
+
+    private void setBaseVisible(ClickableWidget widget, boolean visible) {
+        int index = contentWidgets.indexOf(widget);
+        if (index >= 0) baseVisible.set(index, visible);
     }
 
     private Text eventLabel(int index) {
@@ -66,6 +74,7 @@ public final class TrophyEditorScreen extends Screen {
     protected void init() {
         contentWidgets.clear();
         originalY.clear();
+        baseVisible.clear();
         int panel = panelWidth(), left = panelLeft(), inner = panel - 64, gap = 28;
         boolean compact = width < 760;
         int col = compact ? inner : (inner - gap) / 2;
@@ -80,9 +89,9 @@ public final class TrophyEditorScreen extends Screen {
 
         int rightY = compact ? y + 238 : y;
         button(x2, rightY, col, 38, eventLabel(0), b -> { event1 = (event1 + 1) % EVENTS.length; b.setMessage(eventLabel(0)); updateVisibility(); });
-        target1 = field(x2, rightY + 50, col - 126, "Choose a block or mob", 100);
+        target1 = field(x2, rightY + 50, Math.max(80, col - 126), "Choose a block or mob", 100);
         target1.setEditable(false);
-        button(x2 + col - 116, rightY + 50, 116, 34, Text.translatable("screen.trophies.picker.open"), b -> openPicker(0));
+        picker1Button = button(x2 + col - 116, rightY + 50, 116, 34, Text.translatable("screen.trophies.picker.open"), b -> openPicker(0));
         goal1 = field(x2, rightY + 96, col, "Required amount", 7);
         goal1.setText("1");
         button(x2, rightY + 150, col, 38, logicLabel(), b -> { logic = 1 - logic; b.setMessage(logicLabel()); });
@@ -91,10 +100,10 @@ public final class TrophyEditorScreen extends Screen {
             b.setMessage(Text.translatable(secondCondition ? "screen.trophies.editor.remove_condition" : "screen.trophies.editor.add_condition"));
             updateVisibility();
         });
-        button(x2, rightY + 252, col, 38, eventLabel(1), b -> { event2 = (event2 + 1) % EVENTS.length; b.setMessage(eventLabel(1)); updateVisibility(); });
-        target2 = field(x2, rightY + 300, col - 126, "Choose a block or mob", 100);
+        event2Button = button(x2, rightY + 252, col, 38, eventLabel(1), b -> { event2 = (event2 + 1) % EVENTS.length; b.setMessage(eventLabel(1)); updateVisibility(); });
+        target2 = field(x2, rightY + 300, Math.max(80, col - 126), "Choose a block or mob", 100);
         target2.setEditable(false);
-        button(x2 + col - 116, rightY + 300, 116, 34, Text.translatable("screen.trophies.picker.open"), b -> openPicker(1));
+        picker2Button = button(x2 + col - 116, rightY + 300, 116, 34, Text.translatable("screen.trophies.picker.open"), b -> openPicker(1));
         goal2 = field(x2, rightY + 346, col, "Required amount", 7);
         goal2.setText("1");
 
@@ -104,27 +113,21 @@ public final class TrophyEditorScreen extends Screen {
         addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.translatable("gui.back"), b -> close())
                 .dimensions(left + 44 + half, footerY, half, 32).build());
 
-        contentBottom = goal2.getY() + goal2.getHeight();
         updateVisibility();
     }
 
     private void updateVisibility() {
         if (target1 == null) return;
-        boolean firstNeedsTarget = event1 != 2;
-        target1.visible = firstNeedsTarget;
-        ClickableWidget picker1 = contentWidgets.stream().filter(w -> w.getMessage().equals(Text.translatable("screen.trophies.picker.open"))).findFirst().orElse(null);
-        if (picker1 != null) picker1.visible = firstNeedsTarget;
-        if (event2 < 0) event2 = 0;
-        int secondStart = -1;
+        boolean firstTarget = event1 != 2;
+        setBaseVisible(target1, firstTarget);
+        setBaseVisible(picker1Button, firstTarget);
+        setBaseVisible(event2Button, secondCondition);
+        setBaseVisible(target2, secondCondition && event2 != 2);
+        setBaseVisible(picker2Button, secondCondition && event2 != 2);
+        setBaseVisible(goal2, secondCondition);
+        contentBottom = contentTop();
         for (int i = 0; i < contentWidgets.size(); i++) {
-            if (contentWidgets.get(i).getMessage().equals(eventLabel(1))) { secondStart = i; break; }
-        }
-        if (secondStart >= 0) {
-            for (int i = secondStart; i < contentWidgets.size(); i++) contentWidgets.get(i).visible = secondCondition;
-        }
-        if (secondCondition) contentBottom = goal2.getY() + goal2.getHeight();
-        else {
-            contentBottom = contentWidgets.stream().filter(w -> w.visible).mapToInt(w -> w.getY() + w.getHeight()).max().orElse(contentTop());
+            if (baseVisible.get(i)) contentBottom = Math.max(contentBottom, originalY.get(i) + contentWidgets.get(i).getHeight());
         }
     }
 
@@ -171,6 +174,8 @@ public final class TrophyEditorScreen extends Screen {
         c.fill(left + 18, 26, right - 18, 76, 0xFF182638);
         c.drawCenteredTextWithShadow(textRenderer, Text.literal("CREATE CUSTOM TROPHY"), width / 2, 39, 0xFFFFD36B);
         c.drawCenteredTextWithShadow(textRenderer, Text.literal("Design a trophy, choose its reward and define its conditions"), width / 2, 57, 0xFFB8C4D3);
+
+        boolean compact = width < 760;
         int innerLeft = left + 22, colGap = 18, colW = (panelWidth() - 64 - colGap) / 2;
         c.fill(innerLeft, 88, innerLeft + colW, height - 66, 0xFF172333);
         c.fill(innerLeft + colW + colGap, 88, right - 22, height - 66, 0xFF172333);
@@ -184,16 +189,11 @@ public final class TrophyEditorScreen extends Screen {
             ClickableWidget w = contentWidgets.get(i);
             int y = originalY.get(i) - scroll;
             w.setY(y);
-            w.visible = w.visible && y >= viewportTop && y + w.getHeight() <= viewportBottom;
+            w.visible = baseVisible.get(i) && y >= viewportTop && y + w.getHeight() <= viewportBottom;
         }
-        c.enableScissor(left + 12, viewportTop, right - 12, viewportBottom);
         super.render(c, mouseX, mouseY, delta);
-        c.disableScissor();
         c.fill(left + 18, height - 55, right - 18, height - 51, 0xFF34465B);
         c.drawTextWithShadow(textRenderer, Text.literal("SCROLL TO SEE ALL FIELDS"), left + 28, height - 65, 0xFF8FA1B6);
-        for (ClickableWidget w : children()) {
-            if (!contentWidgets.contains(w) && w.isHovered()) w.render(c, mouseX, mouseY, delta);
-        }
     }
 
     @Override
