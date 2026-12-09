@@ -68,33 +68,34 @@ public final class TrophiesScreen extends Screen {
     }
 
     @Override protected void init() {
-        int panelWidth = Math.min(390, this.width - 24);
+        int panelWidth = Math.min(1040, this.width - 40);
         int left = (this.width - panelWidth) / 2;
-        search = new TextFieldWidget(textRenderer, left + 14, 48, panelWidth - 28, 20, Text.translatable("screen.trophies.search"));
+        search = new TextFieldWidget(textRenderer, left + 24, 66, panelWidth - 48, 24, Text.translatable("screen.trophies.search"));
         search.setPlaceholder(Text.translatable("screen.trophies.search_hint"));
         addDrawableChild(search);
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.all"), b -> { unlockedOnly = false; scroll = 0; })
-                .dimensions(left + 14, 74, 54, 20).build());
+                .dimensions(left + 24, 98, 100, 24).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.unlocked"), b -> { unlockedOnly = true; scroll = 0; })
-                .dimensions(left + 72, 74, 80, 20).build());
+                .dimensions(left + 130, 98, 120, 24).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.settings"),
                 b -> { if (client != null) client.setScreen(new TrophiesSettingsScreen(this)); })
-                .dimensions(left + 158, 74, 72, 20).build());
+                .dimensions(left + 254, 98, 110, 24).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.claim"), b -> claimAvailableRewards())
-                .dimensions(left + 236, 74, 78, 20).build());
+                .dimensions(left + 368, 98, 110, 24).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("screen.trophies.editor.add"),
                 b -> { if (client != null) client.setScreen(new TrophyEditorScreen(this)); })
-                .dimensions(left + 318, 74, 58, 20).build());
+                .dimensions(left + 482, 98, 90, 24).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.close"), b -> close())
-                .dimensions(left + panelWidth - 88, this.height - 34, 74, 20).build());
+                .dimensions(left + panelWidth - 112, this.height - 42, 88, 24).build());
     }
 
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context, mouseX, mouseY, delta);
-        int panelWidth = Math.min(390, this.width - 24);
+        int panelWidth = Math.min(1040, this.width - 40);
         int left = (this.width - panelWidth) / 2;
-        context.fill(left, 20, left + panelWidth, this.height - 20, 0xEE151923);
-        context.drawCenteredTextWithShadow(textRenderer, Text.translatable("screen.trophies.heading"), this.width / 2, 27, 0xFFFFD76A);
+        context.fill(left, 20, left + panelWidth, this.height - 20, 0xF0141B27);
+        context.fill(left, 20, left + panelWidth, 23, 0xFFFFC857);
+        context.drawCenteredTextWithShadow(textRenderer, Text.translatable("screen.trophies.heading"), this.width / 2, 34, 0xFFFFD76A);
         super.render(context, mouseX, mouseY, delta);
         TrophySnapshot snapshot = snapshot();
         if (snapshot == null) {
@@ -106,36 +107,36 @@ public final class TrophiesScreen extends Screen {
         if (progress.claimed == null) progress.claimed = Set.of();
         if (progress.counters == null) progress.counters = Map.of();
         List<TrophyDefinition> trophies = visibleTrophies();
-        int y = 106, shown = 0;
+        int y = 142, shown = 0;
         for (int i = scroll; i < trophies.size(); i++) {
             TrophyDefinition trophy = trophies.get(i);
-            if (y > this.height - 66) break;
+            if (y > this.height - 112) break;
             boolean unlocked = progress.unlocked.contains(trophy.id);
             boolean claimed = progress.claimed.contains(trophy.id);
             String rarity = trophy.rarity == null ? "BRONZE" : trophy.rarity.toUpperCase(Locale.ROOT);
             int color = switch (rarity) {
                 case "SILVER" -> 0xFFC8D0DA; case "GOLD" -> 0xFFFFD34E; case "PLATINUM" -> 0xFF76DDE8; default -> 0xFFB77A45;
             };
-            context.fill(left + 12, y - 4, left + panelWidth - 12, y + 43, 0xFF252D3B);
-            context.fill(left + 12, y - 4, left + 17, y + 43, color);
-            context.drawTextWithShadow(textRenderer, trophy.title == null ? trophy.id : trophy.title, left + 25, y, color);
-            context.drawText(textRenderer, trophy.description == null ? "" : trophy.description, left + 25, y + 13, 0xFFD0D5DE, false);
+            context.fill(left + 24, y - 6, left + panelWidth - 24, y + 62, 0xFF222C3A);
+            context.fill(left + 24, y - 6, left + 29, y + 62, color);
+            context.drawTextWithShadow(textRenderer, trophy.title == null ? trophy.id : trophy.title, left + 40, y + 2, color);
+            context.drawText(textRenderer, trophy.description == null ? "" : trophy.description, left + 40, y + 20, 0xFFD0D5DE, false);
             context.drawText(textRenderer, Text.translatable("screen.trophies.row", Text.literal(rarity),
                     Text.literal(progressLabel(trophy, progress)), Text.literal(String.valueOf(trophy.reward))),
-                    left + 25, y + 28, 0xFF9DA8B8, false);
+                    left + 40, y + 40, 0xFF9DA8B8, false);
             String mark = claimed ? "✓" : unlocked ? "!" : "○";
-            context.drawTextWithShadow(textRenderer, mark, left + panelWidth - 31, y + 10,
+            context.drawTextWithShadow(textRenderer, mark, left + panelWidth - 52, y + 18,
                     claimed ? 0xFF69E39A : unlocked ? 0xFFFFD76A : 0xFF7D8795);
-            y += 51; shown++;
+            y += 72; shown++;
         }
         if (shown == 0) context.drawCenteredTextWithShadow(textRenderer, Text.translatable("screen.trophies.none"), this.width / 2, 125, 0xFFFFFFFF);
         context.drawCenteredTextWithShadow(textRenderer,
                 Text.translatable(unlockedOnly ? "screen.trophies.unlocked_heading" : "screen.trophies.world_progress"),
-                this.width / 2, this.height - 49, 0xFF9DA8B8);
+                this.width / 2, this.height - 68, 0xFF9DA8B8);
     }
 
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        int max = Math.max(0, visibleTrophies().size() - 1);
+        int max = Math.max(0, visibleTrophies().size() - Math.max(1, (this.height - 270) / 72));
         scroll = Math.max(0, Math.min(max, scroll + (verticalAmount < 0 ? 1 : -1)));
         return true;
     }
