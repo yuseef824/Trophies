@@ -1,5 +1,6 @@
 package dev.trophies.client;
 
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -30,16 +31,16 @@ public final class TrophyUi {
         c.fill(l + 7, 18, r - 7, s.height - 16, 0xFF101B29);
         c.fill(l + 7, 18, l + 10, s.height - 16, 0xFF26394E);
         c.fill(l + 10, 18, r - 10, 19, EDGE);
-        c.drawCenteredTextWithShadow(s.textRenderer, Text.literal(title), s.width / 2, 25, GOLD);
+        var renderer = MinecraftClient.getInstance().textRenderer;
+        c.drawCenteredTextWithShadow(renderer, Text.literal(title), s.width / 2, 25, GOLD);
         if (subtitle != null && !subtitle.isBlank())
-            c.drawCenteredTextWithShadow(s.textRenderer, Text.literal(subtitle), s.width / 2, 43, MUTED);
+            c.drawCenteredTextWithShadow(renderer, Text.literal(subtitle), s.width / 2, 43, MUTED);
     }
 
     public static void section(DrawContext c, int x, int y, int w, int h, String label) {
         c.fill(x, y, x + w, y + h, CARD);
         c.fill(x, y, x + w, y + 2, EDGE);
-        c.drawTextWithShadow(net.minecraft.client.MinecraftClient.getInstance().textRenderer,
-                Text.literal(label), x + 9, y + 7, GOLD);
+        c.drawTextWithShadow(MinecraftClient.getInstance().textRenderer, Text.literal(label), x + 9, y + 7, GOLD);
     }
 
     public static void scrollbar(DrawContext c, int x, int top, int bottom, int content, int viewport, int scroll) {

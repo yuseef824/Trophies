@@ -34,9 +34,7 @@ public final class TrophyTargetPickerScreen extends Screen {
 
     public TrophyTargetPickerScreen(Screen parent, String initial, Consumer<String> selection) {
         super(Text.translatable("screen.trophies.picker.title"));
-        this.parent = parent;
-        this.selectedId = initial == null ? "" : initial;
-        this.selection = selection;
+        this.parent = parent; this.selectedId = initial == null ? "" : initial; this.selection = selection;
     }
 
     @Override protected void init() {
@@ -62,10 +60,7 @@ public final class TrophyTargetPickerScreen extends Screen {
         addDrawableChild(TrophyButtonWidget.trophyBuilder(Text.literal(label), b -> setCategory(cat))
                 .dimensions(x, y, w, 27).build());
     }
-
-    private void setCategory(Category next) {
-        category = next; scrollPx = 0; models.clear(); rebuild();
-    }
+    private void setCategory(Category next) { category = next; scrollPx = 0; models.clear(); rebuild(); }
 
     private boolean matches(Identifier id, String label, String q) {
         if (q.isEmpty()) return true;
@@ -80,8 +75,7 @@ public final class TrophyTargetPickerScreen extends Screen {
         List<Entry> out = new ArrayList<>();
         if (category == Category.BLOCKS) {
             for (Identifier id : Registries.BLOCK.getIds()) {
-                var block = Registries.BLOCK.get(id);
-                Item item = block.asItem();
+                var block = Registries.BLOCK.get(id); Item item = block.asItem();
                 if (item == Items.AIR) continue;
                 String label = block.getName().getString();
                 if (matches(id, label, q)) out.add(new Entry(id.toString(), label, new ItemStack(item), null));
@@ -114,7 +108,7 @@ public final class TrophyTargetPickerScreen extends Screen {
         if (models.containsKey(entry.id)) return models.get(entry.id);
         if (client == null || client.world == null || entry.type == null) return null;
         try {
-            Entity raw = entry.type.create(client.world, SpawnReason.SPAWN_EGG);
+            Entity raw = entry.type.create(client.world, SpawnReason.COMMAND);
             if (raw instanceof LivingEntity living) {
                 living.setYaw(-25); living.setPitch(0); living.setHeadYaw(-25);
                 models.put(entry.id, living);
@@ -162,7 +156,6 @@ public final class TrophyTargetPickerScreen extends Screen {
                     c.drawItem(egg == null ? new ItemStack(Items.BARRIER) : new ItemStack(egg), x + 22, y + 24);
                 }
             } else c.drawItem(e.icon, x + 23, y + 24);
-
             String label = textRenderer.trimToWidth(e.label, Math.max(30, tileW - 72));
             c.drawTextWithShadow(textRenderer, label, x + 65, y + 28, selected ? TrophyUi.GOLD : TrophyUi.TEXT);
             if (selected) c.drawTextWithShadow(textRenderer, "✓", x + tileW - 13, y + 6, TrophyUi.GOLD);
