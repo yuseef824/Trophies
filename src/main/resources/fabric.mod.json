@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "trophies",
+  "version": "${version}",
+  "name": "Trophies",
+  "description": "A PlayStation-inspired trophy system for Minecraft.",
+  "authors": ["Trophies Team"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.trophies.TrophiesMod"], "client": ["dev.trophies.client.TrophiesClient"] },
+  "depends": { "fabricloader": ">=0.16.10", "minecraft": "~1.21.4", "java": ">=21", "fabric-api": "*" }
+}
