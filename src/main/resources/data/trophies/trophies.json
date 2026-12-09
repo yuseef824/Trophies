@@ -1,11 +1,1022 @@
 [
-  {"id":"first_steps","title":"First Steps","description":"Join a world for the first time.","rarity":"BRONZE","reward":5,"event":"world_join","target":"any","goal":1},
-  {"id":"getting_wood","title":"Getting Wood","description":"Break your first log or stem.","rarity":"BRONZE","reward":10,"event":"block_break","target":"any_log","goal":1},
-  {"id":"stone_age","title":"Stone Age","description":"Mine stone.","rarity":"BRONZE","reward":15,"event":"block_break","target":"minecraft:stone","goal":1},
-  {"id":"iron_miner","title":"Into the Iron Age","description":"Mine an iron ore block.","rarity":"SILVER","reward":25,"event":"block_break","target":"any_ore","goal":1},
-  {"id":"diamond_miner","title":"Shiny!","description":"Mine a diamond ore block.","rarity":"GOLD","reward":50,"event":"block_break","target":"minecraft:diamond_ore","goal":1},
-  {"id":"zombie_hunter","title":"Zombie Hunter","description":"Defeat 10 zombies.","rarity":"SILVER","reward":35,"event":"entity_kill","target":"minecraft:zombie","goal":10},
-  {"id":"skeleton_hunter","title":"Bone Collector","description":"Defeat 10 skeletons.","rarity":"SILVER","reward":35,"event":"entity_kill","target":"minecraft:skeleton","goal":10},
-  {"id":"early_adventurer","title":"Early Adventurer","description":"Mine 5 iron ore blocks OR defeat 5 zombies.","rarity":"GOLD","reward":60,"conditionMode":"OR","conditions":[{"event":"block_break","target":"minecraft:iron_ore","goal":5},{"event":"entity_kill","target":"minecraft:zombie","goal":5}]},
-  {"id":"survivor","title":"Ready for Anything","description":"Mine 3 diamond ore blocks AND defeat 3 skeletons.","rarity":"PLATINUM","reward":120,"conditionMode":"AND","conditions":[{"event":"block_break","target":"minecraft:diamond_ore","goal":3},{"event":"entity_kill","target":"minecraft:skeleton","goal":3}]}
+  {
+    "id": "first_steps",
+    "title": "First Steps",
+    "description": "Join a world for the first time.",
+    "rarity": "BRONZE",
+    "reward": 5,
+    "event": "world_join",
+    "target": "any",
+    "goal": 1
+  },
+  {
+    "id": "getting_wood",
+    "title": "Getting Wood",
+    "description": "Break your first log or stem.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "block_break",
+    "target": "any_log",
+    "goal": 1
+  },
+  {
+    "id": "stone_age",
+    "title": "Stone Age",
+    "description": "Mine stone.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:stone",
+    "goal": 1
+  },
+  {
+    "id": "iron_miner",
+    "title": "Into the Iron Age",
+    "description": "Mine an iron ore block.",
+    "rarity": "SILVER",
+    "reward": 25,
+    "event": "block_break",
+    "target": "any_ore",
+    "goal": 1
+  },
+  {
+    "id": "diamond_miner",
+    "title": "Shiny!",
+    "description": "Mine a diamond ore block.",
+    "rarity": "GOLD",
+    "reward": 50,
+    "event": "block_break",
+    "target": "minecraft:diamond_ore",
+    "goal": 1
+  },
+  {
+    "id": "zombie_hunter",
+    "title": "Zombie Hunter",
+    "description": "Defeat 10 zombies.",
+    "rarity": "SILVER",
+    "reward": 35,
+    "event": "entity_kill",
+    "target": "minecraft:zombie",
+    "goal": 10
+  },
+  {
+    "id": "skeleton_hunter",
+    "title": "Bone Collector",
+    "description": "Defeat 10 skeletons.",
+    "rarity": "SILVER",
+    "reward": 35,
+    "event": "entity_kill",
+    "target": "minecraft:skeleton",
+    "goal": 10
+  },
+  {
+    "id": "early_adventurer",
+    "title": "Early Adventurer",
+    "description": "Mine 5 iron ore blocks OR defeat 5 zombies.",
+    "rarity": "GOLD",
+    "reward": 60,
+    "conditionMode": "OR",
+    "conditions": [
+      {
+        "event": "block_break",
+        "target": "minecraft:iron_ore",
+        "goal": 5
+      },
+      {
+        "event": "entity_kill",
+        "target": "minecraft:zombie",
+        "goal": 5
+      }
+    ]
+  },
+  {
+    "id": "survivor",
+    "title": "Ready for Anything",
+    "description": "Mine 3 diamond ore blocks AND defeat 3 skeletons.",
+    "rarity": "PLATINUM",
+    "reward": 120,
+    "conditionMode": "AND",
+    "conditions": [
+      {
+        "event": "block_break",
+        "target": "minecraft:diamond_ore",
+        "goal": 3
+      },
+      {
+        "event": "entity_kill",
+        "target": "minecraft:skeleton",
+        "goal": 3
+      }
+    ]
+  },
+  {
+    "id": "block_oak_planks",
+    "title": "Woodworker",
+    "description": "Crafting starts with wood.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:oak_planks",
+    "goal": 1
+  },
+  {
+    "id": "block_cobblestone",
+    "title": "Stone Collector",
+    "description": "Gather cobblestone.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:cobblestone",
+    "goal": 2
+  },
+  {
+    "id": "block_coal_ore",
+    "title": "Coal Miner",
+    "description": "Mine coal ore.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "block_break",
+    "target": "minecraft:coal_ore",
+    "goal": 3
+  },
+  {
+    "id": "block_deepslate_coal_ore",
+    "title": "Deep Coal",
+    "description": "Mine deepslate coal.",
+    "rarity": "SILVER",
+    "reward": 25,
+    "event": "block_break",
+    "target": "minecraft:deepslate_coal_ore",
+    "goal": 1
+  },
+  {
+    "id": "block_copper_ore",
+    "title": "Copper Age",
+    "description": "Mine copper ore.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "block_break",
+    "target": "minecraft:copper_ore",
+    "goal": 2
+  },
+  {
+    "id": "block_deepslate_copper_ore",
+    "title": "Deep Copper",
+    "description": "Mine deepslate copper.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:deepslate_copper_ore",
+    "goal": 3
+  },
+  {
+    "id": "block_gold_ore",
+    "title": "Gold Rush",
+    "description": "Mine gold ore.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:gold_ore",
+    "goal": 1
+  },
+  {
+    "id": "block_deepslate_gold_ore",
+    "title": "Deep Gold",
+    "description": "Mine deepslate gold.",
+    "rarity": "SILVER",
+    "reward": 20,
+    "event": "block_break",
+    "target": "minecraft:deepslate_gold_ore",
+    "goal": 2
+  },
+  {
+    "id": "block_redstone_ore",
+    "title": "Redstone Engineer",
+    "description": "Mine redstone.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "block_break",
+    "target": "minecraft:redstone_ore",
+    "goal": 3
+  },
+  {
+    "id": "block_deepslate_redstone_ore",
+    "title": "Deep Redstone",
+    "description": "Mine deep redstone.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "block_break",
+    "target": "minecraft:deepslate_redstone_ore",
+    "goal": 1
+  },
+  {
+    "id": "block_lapis_ore",
+    "title": "Blue Treasure",
+    "description": "Mine lapis lazuli.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:lapis_ore",
+    "goal": 2
+  },
+  {
+    "id": "block_deepslate_lapis_ore",
+    "title": "Deep Blue",
+    "description": "Mine deep lapis.",
+    "rarity": "GOLD",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:deepslate_lapis_ore",
+    "goal": 3
+  },
+  {
+    "id": "block_emerald_ore",
+    "title": "Emerald Hunter",
+    "description": "Mine emerald ore.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "block_break",
+    "target": "minecraft:emerald_ore",
+    "goal": 1
+  },
+  {
+    "id": "block_deepslate_emerald_ore",
+    "title": "Deep Emerald",
+    "description": "Mine deep emerald.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "block_break",
+    "target": "minecraft:deepslate_emerald_ore",
+    "goal": 2
+  },
+  {
+    "id": "block_deepslate_diamond_ore",
+    "title": "Deep Diamond",
+    "description": "Mine deepslate diamond ore.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "block_break",
+    "target": "minecraft:deepslate_diamond_ore",
+    "goal": 3
+  },
+  {
+    "id": "block_nether_quartz_ore",
+    "title": "Nether Quartz",
+    "description": "Mine nether quartz.",
+    "rarity": "SILVER",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:nether_quartz_ore",
+    "goal": 1
+  },
+  {
+    "id": "block_nether_gold_ore",
+    "title": "Nether Gold",
+    "description": "Mine nether gold.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:nether_gold_ore",
+    "goal": 2
+  },
+  {
+    "id": "block_ancient_debris",
+    "title": "Ancient Treasure",
+    "description": "Mine ancient debris.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "block_break",
+    "target": "minecraft:ancient_debris",
+    "goal": 3
+  },
+  {
+    "id": "block_gravel",
+    "title": "Gravel Gatherer",
+    "description": "Break gravel.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "block_break",
+    "target": "minecraft:gravel",
+    "goal": 1
+  },
+  {
+    "id": "block_sand",
+    "title": "Sand Collector",
+    "description": "Break sand.",
+    "rarity": "SILVER",
+    "reward": 30,
+    "event": "block_break",
+    "target": "minecraft:sand",
+    "goal": 2
+  },
+  {
+    "id": "block_clay",
+    "title": "Clay Digger",
+    "description": "Break clay.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:clay",
+    "goal": 3
+  },
+  {
+    "id": "block_obsidian",
+    "title": "Obsidian Breaker",
+    "description": "Break obsidian.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:obsidian",
+    "goal": 1
+  },
+  {
+    "id": "block_netherrack",
+    "title": "Nether Explorer",
+    "description": "Break netherrack.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "block_break",
+    "target": "minecraft:netherrack",
+    "goal": 2
+  },
+  {
+    "id": "block_basalt",
+    "title": "Basalt Breaker",
+    "description": "Break basalt.",
+    "rarity": "GOLD",
+    "reward": 25,
+    "event": "block_break",
+    "target": "minecraft:basalt",
+    "goal": 3
+  },
+  {
+    "id": "block_blackstone",
+    "title": "Blackstone Collector",
+    "description": "Break blackstone.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "block_break",
+    "target": "minecraft:blackstone",
+    "goal": 1
+  },
+  {
+    "id": "block_end_stone",
+    "title": "End Stone Miner",
+    "description": "Break end stone.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:end_stone",
+    "goal": 2
+  },
+  {
+    "id": "block_ice",
+    "title": "Ice Breaker",
+    "description": "Break ice.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:ice",
+    "goal": 3
+  },
+  {
+    "id": "block_packed_ice",
+    "title": "Frozen Solid",
+    "description": "Break packed ice.",
+    "rarity": "SILVER",
+    "reward": 20,
+    "event": "block_break",
+    "target": "minecraft:packed_ice",
+    "goal": 1
+  },
+  {
+    "id": "block_blue_ice",
+    "title": "Blue Ice",
+    "description": "Break blue ice.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "block_break",
+    "target": "minecraft:blue_ice",
+    "goal": 2
+  },
+  {
+    "id": "block_glowstone",
+    "title": "Light Maker",
+    "description": "Break glowstone.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "block_break",
+    "target": "minecraft:glowstone",
+    "goal": 3
+  },
+  {
+    "id": "block_amethyst_block",
+    "title": "Amethyst Collector",
+    "description": "Break an amethyst block.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:amethyst_block",
+    "goal": 1
+  },
+  {
+    "id": "block_budding_amethyst",
+    "title": "Crystal Seeker",
+    "description": "Find budding amethyst.",
+    "rarity": "SILVER",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:budding_amethyst",
+    "goal": 2
+  },
+  {
+    "id": "block_moss_block",
+    "title": "Moss Hunter",
+    "description": "Break moss.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "block_break",
+    "target": "minecraft:moss_block",
+    "goal": 3
+  },
+  {
+    "id": "block_mangrove_log",
+    "title": "Mangrove Lumberjack",
+    "description": "Break mangrove wood.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "block_break",
+    "target": "minecraft:mangrove_log",
+    "goal": 1
+  },
+  {
+    "id": "block_cherry_log",
+    "title": "Cherry Picker",
+    "description": "Break cherry wood.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "block_break",
+    "target": "minecraft:cherry_log",
+    "goal": 2
+  },
+  {
+    "id": "block_bamboo_block",
+    "title": "Bamboo Builder",
+    "description": "Break bamboo blocks.",
+    "rarity": "GOLD",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:bamboo_block",
+    "goal": 3
+  },
+  {
+    "id": "block_pumpkin",
+    "title": "Pumpkin Smasher",
+    "description": "Break a pumpkin.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:pumpkin",
+    "goal": 1
+  },
+  {
+    "id": "block_melon",
+    "title": "Melon Smasher",
+    "description": "Break a melon.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "block_break",
+    "target": "minecraft:melon",
+    "goal": 2
+  },
+  {
+    "id": "block_hay_block",
+    "title": "Hay Collector",
+    "description": "Break a hay bale.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "block_break",
+    "target": "minecraft:hay_block",
+    "goal": 3
+  },
+  {
+    "id": "block_bookshelf",
+    "title": "Bookworm",
+    "description": "Break a bookshelf.",
+    "rarity": "SILVER",
+    "reward": 30,
+    "event": "block_break",
+    "target": "minecraft:bookshelf",
+    "goal": 1
+  },
+  {
+    "id": "block_glass",
+    "title": "Glass Breaker",
+    "description": "Break glass.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:glass",
+    "goal": 2
+  },
+  {
+    "id": "block_terracotta",
+    "title": "Clay Artist",
+    "description": "Break terracotta.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "block_break",
+    "target": "minecraft:terracotta",
+    "goal": 3
+  },
+  {
+    "id": "block_prismarine",
+    "title": "Ocean Miner",
+    "description": "Break prismarine.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "block_break",
+    "target": "minecraft:prismarine",
+    "goal": 1
+  },
+  {
+    "id": "block_sea_lantern",
+    "title": "Ocean Light",
+    "description": "Break a sea lantern.",
+    "rarity": "SILVER",
+    "reward": 25,
+    "event": "block_break",
+    "target": "minecraft:sea_lantern",
+    "goal": 2
+  },
+  {
+    "id": "block_sculk",
+    "title": "Deep Dark",
+    "description": "Break sculk.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "block_break",
+    "target": "minecraft:sculk",
+    "goal": 3
+  },
+  {
+    "id": "block_tuff",
+    "title": "Tuff Digger",
+    "description": "Break tuff.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "block_break",
+    "target": "minecraft:tuff",
+    "goal": 1
+  },
+  {
+    "id": "mob_creeper_0",
+    "title": "Creeper Hunter",
+    "description": "Defeat a creeper.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "entity_kill",
+    "target": "minecraft:creeper",
+    "goal": 1
+  },
+  {
+    "id": "mob_spider_1",
+    "title": "Spider Hunter",
+    "description": "Defeat a spider.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "entity_kill",
+    "target": "minecraft:spider",
+    "goal": 5
+  },
+  {
+    "id": "mob_cave_spider_2",
+    "title": "Cave Cleaner",
+    "description": "Defeat a cave spider.",
+    "rarity": "SILVER",
+    "reward": 25,
+    "event": "entity_kill",
+    "target": "minecraft:cave_spider",
+    "goal": 10
+  },
+  {
+    "id": "mob_enderman_3",
+    "title": "Ender Stalker",
+    "description": "Defeat an enderman.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "entity_kill",
+    "target": "minecraft:enderman",
+    "goal": 25
+  },
+  {
+    "id": "mob_witch_4",
+    "title": "Witch Hunter",
+    "description": "Defeat a witch.",
+    "rarity": "BRONZE",
+    "reward": 35,
+    "event": "entity_kill",
+    "target": "minecraft:witch",
+    "goal": 1
+  },
+  {
+    "id": "mob_slime_5",
+    "title": "Sticky Situation",
+    "description": "Defeat a slime.",
+    "rarity": "SILVER",
+    "reward": 15,
+    "event": "entity_kill",
+    "target": "minecraft:slime",
+    "goal": 5
+  },
+  {
+    "id": "mob_magma_cube_6",
+    "title": "Hot Bounce",
+    "description": "Defeat a magma cube.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "entity_kill",
+    "target": "minecraft:magma_cube",
+    "goal": 10
+  },
+  {
+    "id": "mob_drowned_7",
+    "title": "Underwater Threat",
+    "description": "Defeat a drowned.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "entity_kill",
+    "target": "minecraft:drowned",
+    "goal": 25
+  },
+  {
+    "id": "mob_husk_8",
+    "title": "Desert Survivor",
+    "description": "Defeat a husk.",
+    "rarity": "SILVER",
+    "reward": 30,
+    "event": "entity_kill",
+    "target": "minecraft:husk",
+    "goal": 1
+  },
+  {
+    "id": "mob_stray_9",
+    "title": "Frozen Bones",
+    "description": "Defeat a stray.",
+    "rarity": "GOLD",
+    "reward": 35,
+    "event": "entity_kill",
+    "target": "minecraft:stray",
+    "goal": 5
+  },
+  {
+    "id": "mob_phantom_10",
+    "title": "Night Flyer",
+    "description": "Defeat a phantom.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "entity_kill",
+    "target": "minecraft:phantom",
+    "goal": 10
+  },
+  {
+    "id": "mob_pillager_11",
+    "title": "Raid Breaker",
+    "description": "Defeat a pillager.",
+    "rarity": "SILVER",
+    "reward": 20,
+    "event": "entity_kill",
+    "target": "minecraft:pillager",
+    "goal": 25
+  },
+  {
+    "id": "mob_vindicator_12",
+    "title": "Axe Against Axe",
+    "description": "Defeat a vindicator.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "entity_kill",
+    "target": "minecraft:vindicator",
+    "goal": 1
+  },
+  {
+    "id": "mob_evoker_13",
+    "title": "Spell Breaker",
+    "description": "Defeat an evoker.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "entity_kill",
+    "target": "minecraft:evoker",
+    "goal": 5
+  },
+  {
+    "id": "mob_ravager_14",
+    "title": "Beast Tamer",
+    "description": "Defeat a ravager.",
+    "rarity": "SILVER",
+    "reward": 35,
+    "event": "entity_kill",
+    "target": "minecraft:ravager",
+    "goal": 10
+  },
+  {
+    "id": "mob_guardian_15",
+    "title": "Sea Guardian",
+    "description": "Defeat a guardian.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "entity_kill",
+    "target": "minecraft:guardian",
+    "goal": 25
+  },
+  {
+    "id": "mob_elder_guardian_16",
+    "title": "Monument Conqueror",
+    "description": "Defeat an elder guardian.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "entity_kill",
+    "target": "minecraft:elder_guardian",
+    "goal": 1
+  },
+  {
+    "id": "mob_ghast_17",
+    "title": "Ghost Buster",
+    "description": "Defeat a ghast.",
+    "rarity": "SILVER",
+    "reward": 25,
+    "event": "entity_kill",
+    "target": "minecraft:ghast",
+    "goal": 5
+  },
+  {
+    "id": "mob_blaze_18",
+    "title": "Blaze Tamer",
+    "description": "Defeat a blaze.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "entity_kill",
+    "target": "minecraft:blaze",
+    "goal": 10
+  },
+  {
+    "id": "mob_wither_skeleton_19",
+    "title": "Wither Bones",
+    "description": "Defeat a wither skeleton.",
+    "rarity": "GOLD",
+    "reward": 35,
+    "event": "entity_kill",
+    "target": "minecraft:wither_skeleton",
+    "goal": 25
+  },
+  {
+    "id": "mob_hoglin_20",
+    "title": "Crimson Hunter",
+    "description": "Defeat a hoglin.",
+    "rarity": "SILVER",
+    "reward": 15,
+    "event": "entity_kill",
+    "target": "minecraft:hoglin",
+    "goal": 1
+  },
+  {
+    "id": "mob_piglin_brute_21",
+    "title": "Brute Force",
+    "description": "Defeat a piglin brute.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "entity_kill",
+    "target": "minecraft:piglin_brute",
+    "goal": 5
+  },
+  {
+    "id": "mob_zoglin_22",
+    "title": "Zoglin Slayer",
+    "description": "Defeat a zoglin.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "entity_kill",
+    "target": "minecraft:zoglin",
+    "goal": 10
+  },
+  {
+    "id": "mob_shulker_23",
+    "title": "Box Breaker",
+    "description": "Defeat a shulker.",
+    "rarity": "SILVER",
+    "reward": 30,
+    "event": "entity_kill",
+    "target": "minecraft:shulker",
+    "goal": 25
+  },
+  {
+    "id": "mob_silverfish_24",
+    "title": "Tiny Terror",
+    "description": "Defeat a silverfish.",
+    "rarity": "BRONZE",
+    "reward": 35,
+    "event": "entity_kill",
+    "target": "minecraft:silverfish",
+    "goal": 1
+  },
+  {
+    "id": "mob_endermite_25",
+    "title": "Endermite Exterminator",
+    "description": "Defeat an endermite.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "entity_kill",
+    "target": "minecraft:endermite",
+    "goal": 5
+  },
+  {
+    "id": "mob_polar_bear_26",
+    "title": "Arctic Defender",
+    "description": "Defeat a polar bear.",
+    "rarity": "SILVER",
+    "reward": 20,
+    "event": "entity_kill",
+    "target": "minecraft:polar_bear",
+    "goal": 10
+  },
+  {
+    "id": "mob_panda_27",
+    "title": "Panda Protector",
+    "description": "Defeat a panda.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "entity_kill",
+    "target": "minecraft:panda",
+    "goal": 25
+  },
+  {
+    "id": "mob_dolphin_28",
+    "title": "Ocean Rival",
+    "description": "Defeat a dolphin.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "entity_kill",
+    "target": "minecraft:dolphin",
+    "goal": 1
+  },
+  {
+    "id": "mob_phantom_29",
+    "title": "Sky Hunter",
+    "description": "Defeat phantoms.",
+    "rarity": "GOLD",
+    "reward": 35,
+    "event": "entity_kill",
+    "target": "minecraft:phantom",
+    "goal": 5
+  },
+  {
+    "id": "mob_wither_30",
+    "title": "Wither Down",
+    "description": "Defeat the Wither.",
+    "rarity": "BRONZE",
+    "reward": 15,
+    "event": "entity_kill",
+    "target": "minecraft:wither",
+    "goal": 10
+  },
+  {
+    "id": "mob_ender_dragon_31",
+    "title": "Dragon Slayer",
+    "description": "Defeat the Ender Dragon.",
+    "rarity": "BRONZE",
+    "reward": 20,
+    "event": "entity_kill",
+    "target": "minecraft:ender_dragon",
+    "goal": 25
+  },
+  {
+    "id": "mob_warden_32",
+    "title": "Deep Dark Champion",
+    "description": "Defeat the Warden.",
+    "rarity": "SILVER",
+    "reward": 25,
+    "event": "entity_kill",
+    "target": "minecraft:warden",
+    "goal": 1
+  },
+  {
+    "id": "mob_breeze_33",
+    "title": "Wind Breaker",
+    "description": "Defeat a Breeze.",
+    "rarity": "BRONZE",
+    "reward": 30,
+    "event": "entity_kill",
+    "target": "minecraft:breeze",
+    "goal": 5
+  },
+  {
+    "id": "mob_bogged_34",
+    "title": "Swamp Stalker",
+    "description": "Defeat a Bogged.",
+    "rarity": "BRONZE",
+    "reward": 35,
+    "event": "entity_kill",
+    "target": "minecraft:bogged",
+    "goal": 10
+  },
+  {
+    "id": "mob_sniffer_35",
+    "title": "Ancient Rival",
+    "description": "Defeat a Sniffer.",
+    "rarity": "SILVER",
+    "reward": 15,
+    "event": "entity_kill",
+    "target": "minecraft:sniffer",
+    "goal": 25
+  },
+  {
+    "id": "world_veteran_2",
+    "title": "Returning Player",
+    "description": "Join this world 2 times.",
+    "rarity": "BRONZE",
+    "reward": 10,
+    "event": "world_join",
+    "target": "any",
+    "goal": 2
+  },
+  {
+    "id": "world_veteran_5",
+    "title": "Regular Visitor",
+    "description": "Join this world 5 times.",
+    "rarity": "BRONZE",
+    "reward": 25,
+    "event": "world_join",
+    "target": "any",
+    "goal": 5
+  },
+  {
+    "id": "world_veteran_10",
+    "title": "World Resident",
+    "description": "Join this world 10 times.",
+    "rarity": "BRONZE",
+    "reward": 40,
+    "event": "world_join",
+    "target": "any",
+    "goal": 10
+  },
+  {
+    "id": "world_veteran_25",
+    "title": "Dedicated Explorer",
+    "description": "Join this world 25 times.",
+    "rarity": "SILVER",
+    "reward": 55,
+    "event": "world_join",
+    "target": "any",
+    "goal": 25
+  },
+  {
+    "id": "world_veteran_50",
+    "title": "Long-Term Resident",
+    "description": "Join this world 50 times.",
+    "rarity": "SILVER",
+    "reward": 70,
+    "event": "world_join",
+    "target": "any",
+    "goal": 50
+  },
+  {
+    "id": "world_veteran_100",
+    "title": "World Veteran",
+    "description": "Join this world 100 times.",
+    "rarity": "SILVER",
+    "reward": 85,
+    "event": "world_join",
+    "target": "any",
+    "goal": 100
+  },
+  {
+    "id": "world_veteran_250",
+    "title": "Legendary Regular",
+    "description": "Join this world 250 times.",
+    "rarity": "GOLD",
+    "reward": 100,
+    "event": "world_join",
+    "target": "any",
+    "goal": 250
+  },
+  {
+    "id": "world_veteran_500",
+    "title": "World Legend",
+    "description": "Join this world 500 times.",
+    "rarity": "GOLD",
+    "reward": 115,
+    "event": "world_join",
+    "target": "any",
+    "goal": 500
+  },
+  {
+    "id": "world_veteran_1000",
+    "title": "Eternal Adventurer",
+    "description": "Join this world 1000 times.",
+    "rarity": "PLATINUM",
+    "reward": 130,
+    "event": "world_join",
+    "target": "any",
+    "goal": 1000
+  }
 ]
