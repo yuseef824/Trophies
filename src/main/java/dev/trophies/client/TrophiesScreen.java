@@ -2,6 +2,7 @@ package dev.trophies.client;
 
 import dev.trophies.network.TrophyClaimPayload;
 import dev.trophies.progress.PlayerTrophyProgress;
+import dev.trophies.progress.TrophyCondition;
 import dev.trophies.progress.TrophyDefinition;
 import dev.trophies.progress.TrophySnapshot;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -14,6 +15,7 @@ import net.minecraft.text.Text;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 public final class TrophiesScreen extends Screen {
@@ -46,6 +48,23 @@ public final class TrophiesScreen extends Screen {
             result.add(trophy);
         }
         return result;
+    }
+
+    private String progressLabel(TrophyDefinition trophy, PlayerTrophyProgress progress) {
+        if (trophy.conditions != null && !trophy.conditions.isEmpty()) {
+            int complete = 0;
+            for (int i = 0; i < trophy.conditions.size(); i++) {
+                TrophyCondition condition = trophy.conditions.get(i);
+                if (condition != null && progress.counters.getOrDefault(trophy.id + ":" + i, 0)
+                        >= Math.max(1, condition.goal)) {
+                    complete++;
+                }
+            }
+            return complete + "/" + trophy.conditions.size() + " conditions";
+        }
+        int goal = Math.max(1, trophy.goal);
+        int count = progress.counters.getOrDefault(trophy.id, 0);
+        return Math.min(count, goal) + "/" + goal;
     }
 
     private void claimAvailableRewards() {
@@ -97,7 +116,7 @@ public final class TrophiesScreen extends Screen {
         PlayerTrophyProgress progress = snapshot.progress == null ? new PlayerTrophyProgress() : snapshot.progress;
         if (progress.unlocked == null) progress.unlocked = Set.of();
         if (progress.claimed == null) progress.claimed = Set.of();
-        if (progress.counters == null) progress.counters = java.util.Map.of();
+        if (progress.counters == null) progress.counters = Map.of();
         List<TrophyDefinition> trophies = visibleTrophies();
         int y = 106;
         int shown = 0;
@@ -118,9 +137,7 @@ public final class TrophiesScreen extends Screen {
             context.drawTextWithShadow(textRenderer, trophy.title == null ? trophy.id : trophy.title, left + 25, y, color);
             context.drawText(textRenderer, trophy.description == null ? "" : trophy.description,
                     left + 25, y + 13, 0xFFD0D5DE, false);
-            int count = progress.counters.getOrDefault(trophy.id, 0);
-            int goal = Math.max(1, trophy.goal);
-            context.drawText(textRenderer, rarity + "  •  " + Math.min(count, goal) + "/" + goal
+            context.drawText(textRenderer, rarity + "  •  " + progressLabel(trophy, progress)
                             + "  •  +" + trophy.reward + " XP",
                     left + 25, y + 28, 0xFF9DA8B8, false);
             String mark = claimed ? "✓" : unlocked ? "!" : "○";
