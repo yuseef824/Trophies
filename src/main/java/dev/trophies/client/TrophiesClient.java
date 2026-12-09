@@ -1,9 +1,13 @@
 package dev.trophies.client;
 
 import dev.trophies.TrophiesMod;
+import dev.trophies.network.TrophyClaimPayload;
+import dev.trophies.network.TrophySyncPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
@@ -13,6 +17,9 @@ public final class TrophiesClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        ClientPlayNetworking.registerGlobalReceiver(TrophySyncPayload.ID,
+                (payload, context) -> TrophyClientData.accept(payload.json()));
+
         openTrophies = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.trophies.open",
                 InputUtil.Type.KEYSYM,
@@ -25,6 +32,6 @@ public final class TrophiesClient implements ClientModInitializer {
                 if (client.player != null) client.setScreen(new TrophiesScreen());
             }
         });
-        TrophiesMod.LOGGER.info("Trophies client controls registered.");
+        TrophiesMod.LOGGER.info("Trophies client controls and sync receiver registered.");
     }
 }

@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import dev.trophies.TrophiesMod;
+import dev.trophies.network.TrophySyncPayload;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
@@ -34,13 +36,14 @@ public final class TrophyProgressManager {
     }
 
     private void loadDefinitions() {
-        try (Reader reader = new java.io.InputStreamReader(
-                TrophiesMod.class.getResourceAsStream("/data/trophies/trophies.json"),
-                java.nio.charset.StandardCharsets.UTF_8)) {
-            TrophyDefinition[] loaded = GSON.fromJson(reader, TrophyDefinition[].class);
-            if (loaded != null) {
-                definitions.clear();
-                definitions.addAll(List.of(loaded));
+        try (var stream = TrophiesMod.class.getResourceAsStream("/data/trophies/trophies.json")) {
+            if (stream == null) throw new IOException("Missing /data/trophies/trophies.json");
+            try (Reader reader = new java.io.InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8)) {
+                TrophyDefinition[] loaded = GSON.fromJson(reader, TrophyDefinition[].class);
+                if (loaded != null) {
+                    definitions.clear();
+                    definitions.addAll(List.of(loaded));
+                }
             }
             TrophiesMod.LOGGER.info("Loaded {} trophy definitions.", definitions.size());
         } catch (Exception exception) {
@@ -107,7 +110,31 @@ public final class TrophyProgressManager {
             }
         }
 
-        if (changed && player.getServer() != null) save(player.getServer());
+        if (changed && player.getServer() != null) {
+            save(player.getServer());
+            sync(player);
+        }
+    }
+
+    public void sync(ServerPlayerEntity player) {
+        PlayerTrophyProgress progress = players.computeIfAbsent(player.getUuidAsString(), ignored -> new PlayerTrophyProgress());
+        String json = GSON.toJson(new TrophySnapshot(definitions, progress));
+        ServerPlayNetworking.send(player, new TrophySyncPayload(json));
+    }
+
+    public void claim(ServerPlayerEntity player, String trophyId) {
+        PlayerTrophyProgress data = players.computeIfAbsent(player.getUuidAsString(), ignored -> new PlayerTrophyProgress());
+        TrophyDefinition definition = definitions.stream()
+                .filter(t -> trophyId.equals(t.id)).findFirst().orElse(null);
+        if (definition == null || !TrophySettings.isEnabled(trophyId)
+                || !data.unlocked.contains(trophyId) || !data.claimed.add(trophyId)) {
+            sync(player);
+            return;
+        }
+        player.addExperience(Math.max(0, definition.reward));
+        save(player.getServer());
+        player.sendMessage(Text.literal("§aReward claimed: +" + definition.reward + " XP"), false);
+        sync(player);
     }
 
     private boolean allConditionsComplete(TrophyDefinition trophy, PlayerTrophyProgress data) {

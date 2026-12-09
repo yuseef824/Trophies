@@ -1,5 +1,6 @@
 package dev.trophies;
 
+import dev.trophies.network.TrophyNetwork;
 import dev.trophies.progress.TrophyProgressManager;
 import dev.trophies.progress.TrophySettings;
 import net.fabricmc.api.ModInitializer;
@@ -20,11 +21,14 @@ public final class TrophiesMod implements ModInitializer {
     @Override
     public void onInitialize() {
         TrophySettings.load();
+        TrophyNetwork.registerCommon();
         TrophyProgressManager progress = TrophyProgressManager.INSTANCE;
         ServerLifecycleEvents.SERVER_STARTED.register(progress::load);
         ServerLifecycleEvents.SERVER_STOPPING.register(progress::save);
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
-                progress.recordEvent(handler.player, "world_join", "any"));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            progress.recordEvent(handler.player, "world_join", "any");
+            progress.sync(handler.player);
+        });
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
             if (player instanceof ServerPlayerEntity serverPlayer) {
                 Identifier blockId = Registries.BLOCK.getId(state.getBlock());
@@ -37,6 +41,6 @@ public final class TrophiesMod implements ModInitializer {
                 progress.recordEvent(player, "entity_kill", entityId.toString());
             }
         });
-        LOGGER.info("Trophies initialized. Progress tracking events registered.");
+        LOGGER.info("Trophies initialized. Server-authoritative progress and networking registered.");
     }
 }
